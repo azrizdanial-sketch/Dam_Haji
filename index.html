@@ -9,18 +9,16 @@
   :root {
     --gold: #d9a441;
     --gold-soft: #f0cb78;
-    --p1: #8f1d1d;        /* Merah */
-    --p1-rim: #520d0d;
-    --p1-hi: #cf4e4e;
-    --p2: #f4e6c9;        /* Gading */
-    --p2-rim: #b0986e;
-    --p2-hi: #fffaf0;
-    --panel: rgba(28, 17, 10, 0.86);
+    --merah: #9e1e1e;
+    --merah-rim: #520d0d;
+    --merah-hi: #d45252;
+    --putih: #f7f7f5;
+    --putih-rim: #b8b8b0;
+    --putih-hi: #ffffff;
+    --panel: rgba(34, 20, 11, 0.9);
     --text: #f6ebd4;
-    --muted: #d4bf9a;
-    --board-size: min(94vw, 58dvh, 600px);
-    --title-color: #f6dc96;
-    --subtitle-color: #e6d3b1;
+    --muted: #c8b08a;
+    --board-size: min(94vw, 55dvh, 600px);
   }
 
   * {
@@ -48,50 +46,42 @@
       max(10px, env(safe-area-inset-right))
       max(24px, env(safe-area-inset-bottom))
       max(10px, env(safe-area-inset-left));
-    transition: background-color 0.35s ease;
   }
 
-  /* === BACKGROUND THEMES === */
+  /* === BACKGROUND BEHIND BOARD === */
   .bg-scene {
     position: fixed;
     inset: 0;
     z-index: -1;
     pointer-events: none;
     overflow: hidden;
-    transition: background 0.4s ease;
   }
 
   /* 1. Sawah Padi */
-  body[data-theme="sawah"] {
-    --panel: rgba(26, 36, 18, 0.84);
-    --title-color: #fff3c4;
-    --subtitle-color: #f2e8cf;
-    --muted: #d8e2c3;
-  }
   body[data-theme="sawah"] .bg-scene {
     background: linear-gradient(180deg,
-      #f28c4b 0%,
-      #f6c667 30%,
-      #d8e28c 46%,
-      #8dbb3d 52%,
-      #639a2b 68%,
-      #3d6b1e 100%);
+      #ea8042 0%,
+      #f6c25b 32%,
+      #d8df84 48%,
+      #84b537 53%,
+      #599124 70%,
+      #345f18 100%);
   }
   body[data-theme="sawah"] .bg-scene::before {
     content: "";
     position: absolute;
     left: 50%;
-    top: 22%;
-    width: 140px;
-    height: 140px;
+    top: 20%;
+    width: 150px;
+    height: 150px;
     transform: translateX(-50%);
     border-radius: 50%;
-    background: radial-gradient(circle, #fff6cf 0%, rgba(255,214,102,0.75) 55%, rgba(255,180,70,0) 75%);
+    background: radial-gradient(circle, #fff7d1 0%, rgba(255,214,102,0.75) 55%, rgba(255,180,70,0) 75%);
   }
   body[data-theme="sawah"] .bg-scene::after {
     content: "";
     position: absolute;
-    inset: 48% -10% 0 -10%;
+    inset: 49% -10% 0 -10%;
     background:
       repeating-linear-gradient(176deg, rgba(255,235,130,0.16) 0 3px, transparent 3px 26px),
       radial-gradient(ellipse 65% 22% at 20% 0%, #2e541c 0%, transparent 72%),
@@ -99,23 +89,16 @@
   }
 
   /* 2. Padang Sekolah */
-  body[data-theme="padang"] {
-    --panel: rgba(16, 46, 26, 0.85);
-    --title-color: #ffffff;
-    --subtitle-color: #e6f5ea;
-    --muted: #c8e6cf;
-  }
   body[data-theme="padang"] .bg-scene {
     background: linear-gradient(180deg,
-      #4da8ea 0%,
-      #89ccf5 36%,
-      #d2eeff 46%,
-      #4aa844 47%,
-      #3c9237 72%,
-      #2d7429 100%);
+      #469ee3 0%,
+      #86c9f5 36%,
+      #cfedff 47%,
+      #4aa844 48%,
+      #3b8f36 74%,
+      #2b7027 100%);
   }
   body[data-theme="padang"] .bg-scene::before {
-    /* Clouds */
     content: "";
     position: absolute;
     inset: 0;
@@ -126,29 +109,21 @@
       radial-gradient(ellipse 65px 24px at 74% 16%, rgba(255,255,255,0.8) 60%, transparent 62%);
   }
   body[data-theme="padang"] .bg-scene::after {
-    /* Mowed grass stripes & white field lines */
     content: "";
     position: absolute;
-    inset: 47% 0 0 0;
+    inset: 48% 0 0 0;
     background:
-      linear-gradient(180deg, rgba(255,255,255,0.65) 0 3px, transparent 3px),
+      linear-gradient(180deg, rgba(255,255,255,0.68) 0 3px, transparent 3px),
       repeating-linear-gradient(90deg, rgba(255,255,255,0.06) 0 48px, transparent 48px 96px);
   }
 
-  /* 3. Kelas (Papan Hijau / Classroom) */
-  body[data-theme="kelas"] {
-    --panel: rgba(24, 48, 37, 0.9);
-    --title-color: #fff6d9;
-    --subtitle-color: #d7e8dc;
-    --muted: #bdd6c5;
-  }
+  /* 3. Kelas (Papan Hijau) */
   body[data-theme="kelas"] .bg-scene {
     background:
       radial-gradient(circle at 50% 35%, rgba(255,255,255,0.08), transparent 62%),
-      linear-gradient(180deg, #2b5944 0%, #1e4232 76%, #8f5c34 76%, #6f4321 82%, #e8dcc2 82%, #d4c4a1 100%);
+      linear-gradient(180deg, #2b5944 0%, #1d4030 76%, #8f5c34 76%, #6f4321 82%, #e8dcc2 82%, #d4c4a1 100%);
   }
   body[data-theme="kelas"] .bg-scene::before {
-    /* Chalkboard subtle dust & notebook lines */
     content: "";
     position: absolute;
     inset: 0 0 24% 0;
@@ -158,13 +133,7 @@
       radial-gradient(ellipse 28% 15% at 76% 42%, rgba(255,255,255,0.06), transparent 70%);
   }
 
-  /* 4. Bulan (Moon & Starry Night) */
-  body[data-theme="bulan"] {
-    --panel: rgba(14, 18, 34, 0.88);
-    --title-color: #e8efff;
-    --subtitle-color: #b7c6e8;
-    --muted: #a4b4d8;
-  }
+  /* 4. Bulan */
   body[data-theme="bulan"] .bg-scene {
     background:
       radial-gradient(ellipse 110% 36% at 50% 102%, #6d7385 0%, #4b5060 54%, #2d3140 72%, transparent 73%),
@@ -172,7 +141,6 @@
       linear-gradient(180deg, #060914 0%, #0d1630 55%, #192447 100%);
   }
   body[data-theme="bulan"] .bg-scene::before {
-    /* Stars */
     content: "";
     position: absolute;
     inset: 0 0 30% 0;
@@ -190,7 +158,6 @@
       radial-gradient(2px 2px at 93% 48%, #dbe7ff, transparent);
   }
   body[data-theme="bulan"] .bg-scene::after {
-    /* Glowing Earth / Moon craters */
     content: "";
     position: absolute;
     right: 8%;
@@ -206,12 +173,6 @@
   }
 
   /* 5. Klasik (Songket / Kayu) */
-  body[data-theme="klasik"] {
-    --panel: rgba(34, 20, 11, 0.9);
-    --title-color: #f0cb78;
-    --subtitle-color: #c8b08a;
-    --muted: #c8b08a;
-  }
   body[data-theme="klasik"] .bg-scene {
     background-color: #1e130c;
     background-image:
@@ -230,17 +191,17 @@
 
   header h1 {
     margin: 0;
-    font-size: clamp(1.25rem, 4.2vw, 2.15rem);
+    font-size: clamp(1.28rem, 4.2vw, 2.15rem);
     letter-spacing: clamp(1px, 0.4vw, 2.5px);
-    color: var(--title-color);
-    text-shadow: 0 2px 10px rgba(0,0,0,0.65);
+    color: var(--gold-soft);
+    text-shadow: 0 2px 10px rgba(0,0,0,0.75);
   }
 
   header .subtitle {
     margin-top: 2px;
     font-size: clamp(0.75rem, 2.3vw, 0.9rem);
-    color: var(--subtitle-color);
-    text-shadow: 0 1px 6px rgba(0,0,0,0.65);
+    color: #f3e4c6;
+    text-shadow: 0 1px 6px rgba(0,0,0,0.75);
     letter-spacing: 0.6px;
     font-style: italic;
   }
@@ -261,7 +222,7 @@
   }
 
   @media (min-width: 640px) and (max-width: 899px) {
-    :root { --board-size: min(88vw, 64dvh, 620px); }
+    :root { --board-size: min(88vw, 60dvh, 620px); }
     .app { gap: 16px; }
   }
 
@@ -269,7 +230,7 @@
     :root { --board-size: min(62vw, 78dvh, 620px); }
     header { margin-bottom: 14px; }
     .app {
-      grid-template-columns: auto 328px;
+      grid-template-columns: auto 340px;
       grid-template-rows: auto 1fr;
       grid-template-areas:
         "board hud"
@@ -279,15 +240,14 @@
     }
   }
 
-  /* === HUD === */
+  /* === HUD & CONTROLS === */
   .hud, .controls {
     background: var(--panel);
     backdrop-filter: blur(8px);
     -webkit-backdrop-filter: blur(8px);
     border: 1.5px solid rgba(217,164,65,0.52);
     border-radius: 12px;
-    box-shadow: 0 12px 28px rgba(0,0,0,0.45);
-    transition: background 0.3s ease;
+    box-shadow: 0 12px 28px rgba(0,0,0,0.5);
   }
 
   .hud {
@@ -300,7 +260,7 @@
   }
 
   @media (min-width: 900px) {
-    .hud { width: 100%; padding: 16px; gap: 12px; }
+    .hud { width: 100%; padding: 15px 16px; gap: 10px; }
   }
 
   .status-row {
@@ -318,9 +278,14 @@
   }
 
   #subText {
-    font-size: clamp(0.76rem, 2.2vw, 0.85rem);
+    font-size: clamp(0.76rem, 2.2vw, 0.84rem);
     color: var(--muted);
     margin-top: 2px;
+    min-height: 1.2em;
+  }
+  #subText.alert {
+    color: #ffdf7d;
+    font-weight: bold;
   }
 
   .mute-btn {
@@ -342,7 +307,7 @@
   }
 
   .score-card {
-    background: rgba(255,255,255,0.06);
+    background: rgba(255,255,255,0.05);
     border: 1px solid rgba(217,164,65,0.28);
     border-radius: 8px;
     padding: 6px 10px;
@@ -352,7 +317,7 @@
   }
 
   @media (min-width: 900px) {
-    .score-card { flex-direction: column; padding: 10px 8px; gap: 2px; }
+    .score-card { flex-direction: column; padding: 9px 8px; gap: 2px; }
   }
 
   .dot {
@@ -363,13 +328,13 @@
     vertical-align: middle;
     margin-right: 6px;
   }
-  .dot.p1 { background: var(--p1); border: 1px solid #f0b384; }
-  .dot.p2 { background: var(--p2); border: 1px solid #8a6c3f; }
+  .dot.merah { background: var(--merah); border: 1px solid #f0b384; }
+  .dot.putih { background: var(--putih); border: 1px solid #8a8a82; }
 
   .score-card .label { font-size: clamp(0.76rem, 2.2vw, 0.84rem); color: var(--muted); white-space: nowrap; }
-  .score-card .count { font-size: clamp(1.15rem, 3.2vw, 1.45rem); font-weight: bold; color: var(--text); }
+  .score-card .count { font-size: clamp(1.15rem, 3.2vw, 1.42rem); font-weight: bold; color: var(--text); }
 
-  /* === BOARD (GPU Smooth Layers) === */
+  /* === BOARD === */
   .board-frame {
     grid-area: board;
     background: linear-gradient(145deg, #5a3219, #2f180b);
@@ -459,7 +424,7 @@
     pointer-events: none;
   }
 
-  /* Smooth absolute pieces layer */
+  /* Smooth GPU Pieces Layer */
   #pieceLayer {
     position: absolute;
     inset: 0;
@@ -476,13 +441,8 @@
     will-change: transform;
     transition: transform 0.24s cubic-bezier(0.22, 0.8, 0.28, 1);
   }
-
   .piece-slot.instant { transition: none; }
-
-  .piece-slot.removing .piece-disc {
-    transform: scale(0.2);
-    opacity: 0;
-  }
+  .piece-slot.removing .piece-disc { transform: scale(0.18); opacity: 0; }
 
   .piece-disc {
     position: relative;
@@ -496,16 +456,16 @@
     will-change: transform, opacity;
   }
 
-  .piece-disc.p1 {
-    background: radial-gradient(circle at 32% 28%, var(--p1-hi), var(--p1) 62%, var(--p1-rim));
+  .piece-disc.merah {
+    background: radial-gradient(circle at 32% 28%, var(--merah-hi), var(--merah) 62%, var(--merah-rim));
     border: 2px solid #f0b384;
     box-shadow: 0 3px 6px rgba(0,0,0,0.6), inset 0 2px 3px rgba(255,255,255,0.28);
   }
 
-  .piece-disc.p2 {
-    background: radial-gradient(circle at 32% 28%, var(--p2-hi), var(--p2) 62%, var(--p2-rim));
-    border: 2px solid #8a6c3f;
-    box-shadow: 0 3px 6px rgba(0,0,0,0.6), inset 0 2px 3px rgba(255,255,255,0.7);
+  .piece-disc.putih {
+    background: radial-gradient(circle at 32% 28%, var(--putih-hi), var(--putih) 64%, var(--putih-rim));
+    border: 2px solid #7d796f;
+    box-shadow: 0 3px 6px rgba(0,0,0,0.58), inset 0 2px 3px rgba(255,255,255,0.9);
   }
 
   .piece-disc::before {
@@ -515,7 +475,7 @@
     border-radius: 50%;
     border: 1.5px solid rgba(255,255,255,0.28);
   }
-  .piece-disc.p2::before { border-color: rgba(110, 80, 35, 0.35); }
+  .piece-disc.putih::before { border-color: rgba(110, 105, 95, 0.35); }
 
   .piece-disc.haji {
     box-shadow:
@@ -531,37 +491,13 @@
     line-height: 1;
     z-index: 2;
   }
-  .piece-disc.p2 .crown {
+  .piece-disc.putih .crown {
     color: #9e6b15;
-    text-shadow: 0 1px 0 rgba(255,255,255,0.6);
+    text-shadow: 0 1px 0 rgba(255,255,255,0.7);
   }
 
-  /* Lightweight GPU pulse (no heavy filter: drop-shadow) */
-  .piece-disc.must-capture {
-    animation: pulseRing 1s infinite ease-in-out;
-  }
-  .piece-disc.must-capture::after {
-    content: "";
-    position: absolute;
-    inset: -4px;
-    border-radius: 50%;
-    border: 2px solid #ffe07d;
-    pointer-events: none;
-  }
-
-  @keyframes pulseRing {
-    0%, 100% { transform: scale(1); }
-    50% { transform: scale(1.08); }
-  }
-
-  .piece-disc.selected-lift {
-    transform: scale(1.09);
-  }
-
-  .piece-disc.promote-pop {
-    animation: popHaji 0.42s cubic-bezier(0.2, 1.4, 0.4, 1);
-  }
-
+  .piece-disc.selected-lift { transform: scale(1.09); }
+  .piece-disc.promote-pop { animation: popHaji 0.42s cubic-bezier(0.2, 1.4, 0.4, 1); }
   @keyframes popHaji {
     0% { transform: scale(1); }
     45% { transform: scale(1.24); }
@@ -572,24 +508,25 @@
   .controls {
     grid-area: controls;
     width: min(var(--board-size), 100%);
-    padding: 14px;
+    padding: 13px 14px;
     display: flex;
     flex-direction: column;
-    gap: 12px;
+    gap: 10px;
   }
 
   @media (min-width: 900px) {
-    .controls { width: 100%; padding: 16px; }
+    .controls { width: 100%; padding: 15px 16px; }
   }
 
   .control-group {
     display: flex;
     flex-direction: column;
-    gap: 6px;
+    gap: 5px;
   }
+  .control-group.hidden { display: none; }
 
   .control-group label {
-    font-size: 0.8rem;
+    font-size: 0.79rem;
     color: var(--muted);
     letter-spacing: 0.4px;
   }
@@ -597,7 +534,13 @@
   .segmented {
     display: grid;
     grid-template-columns: 1fr 1fr;
-    gap: 8px;
+    gap: 7px;
+  }
+
+  .diff-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 5px;
   }
 
   .theme-grid {
@@ -608,27 +551,27 @@
 
   button {
     font-family: inherit;
-    font-size: 0.86rem;
-    min-height: 44px;
-    padding: 8px 8px;
+    font-size: 0.84rem;
+    min-height: 40px;
+    padding: 6px 6px;
     border-radius: 8px;
     border: 1px solid rgba(217,164,65,0.45);
-    background: rgba(255,255,255,0.07);
+    background: rgba(255,255,255,0.06);
     color: var(--text);
     cursor: pointer;
     transition: transform 0.08s ease, background 0.15s ease;
     touch-action: manipulation;
   }
 
-  .theme-btn {
-    font-size: 0.78rem;
-    min-height: 40px;
-    padding: 6px 4px;
+  .theme-btn, .diff-btn {
+    font-size: 0.76rem;
+    min-height: 36px;
+    padding: 5px 4px;
     line-height: 1.15;
   }
 
   @media (hover: hover) {
-    button:hover { background: rgba(217,164,65,0.2); }
+    button:hover { background: rgba(217,164,65,0.18); }
   }
   button:active { transform: scale(0.96); }
 
@@ -643,18 +586,94 @@
     background: linear-gradient(135deg, #a83226, #731d15);
     border-color: #e69d73;
     font-weight: bold;
-    font-size: 0.95rem;
+    font-size: 0.94rem;
+    min-height: 44px;
     letter-spacing: 0.4px;
   }
 
   .rules-note {
-    font-size: 0.77rem;
-    line-height: 1.48;
+    font-size: 0.76rem;
+    line-height: 1.46;
     color: var(--muted);
-    border-top: 1px solid rgba(217,164,65,0.24);
-    padding-top: 10px;
+    border-top: 1px solid rgba(217,164,65,0.22);
+    padding-top: 8px;
   }
   .rules-note strong { color: var(--gold-soft); }
+
+  /* === GAME OVER POPUP MODAL === */
+  .modal-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 50;
+    background: rgba(12, 7, 4, 0.72);
+    backdrop-filter: blur(5px);
+    -webkit-backdrop-filter: blur(5px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.25s ease;
+  }
+
+  .modal-backdrop.open {
+    opacity: 1;
+    pointer-events: auto;
+  }
+
+  .modal-card {
+    background: linear-gradient(160deg, #3b2213, #20120a);
+    border: 2.5px solid var(--gold);
+    border-radius: 16px;
+    padding: 26px 22px 22px;
+    width: min(92vw, 360px);
+    text-align: center;
+    box-shadow:
+      0 22px 50px rgba(0,0,0,0.75),
+      inset 0 1px 0 rgba(255,225,155,0.3);
+    transform: scale(0.88);
+    transition: transform 0.28s cubic-bezier(0.2, 1.35, 0.4, 1);
+  }
+
+  .modal-backdrop.open .modal-card {
+    transform: scale(1);
+  }
+
+  .modal-icon {
+    font-size: 3.1rem;
+    line-height: 1;
+    margin-bottom: 10px;
+  }
+
+  .modal-title {
+    margin: 0;
+    font-size: 1.55rem;
+    color: var(--gold-soft);
+    letter-spacing: 0.8px;
+    text-shadow: 0 2px 8px rgba(0,0,0,0.65);
+  }
+  .modal-title.lose {
+    color: #f3a69b;
+  }
+
+  .modal-desc {
+    margin: 8px 0 18px;
+    font-size: 0.92rem;
+    line-height: 1.45;
+    color: var(--muted);
+  }
+
+  .modal-actions {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+
+  .modal-actions button {
+    min-height: 44px;
+    font-size: 0.92rem;
+  }
 </style>
 </head>
 <body data-theme="sawah">
@@ -663,7 +682,7 @@
 
 <header>
   <h1>DAM HAJI TRADISI</h1>
-  <div class="subtitle">Permainan Papan Klasik Malaysia · Flying King Rules</div>
+  <div class="subtitle">Permainan Papan Klasik Malaysia · Merah vs Putih</div>
 </header>
 
 <main class="app">
@@ -679,11 +698,11 @@
 
     <div class="scores">
       <div class="score-card">
-        <div class="label"><span class="dot p1"></span>Merah</div>
+        <div class="label"><span id="p1Dot" class="dot merah"></span><span id="p1Label">Merah</span></div>
         <div class="count" id="p1Count">12</div>
       </div>
       <div class="score-card">
-        <div class="label"><span class="dot p2"></span><span id="p2Label">Putih (AI)</span></div>
+        <div class="label"><span id="p2Dot" class="dot putih"></span><span id="p2Label">Putih (AI)</span></div>
         <div class="count" id="p2Count">12</div>
       </div>
     </div>
@@ -700,9 +719,9 @@
   <!-- Controls -->
   <aside class="controls">
     <div class="control-group">
-      <label>Latar Belakang (Theme)</label>
+      <label>Latar Belakang Papan</label>
       <div class="theme-grid">
-        <button class="theme-btn" data-t="sawah" onclick="setTheme('sawah')">🌾 Sawah Padi</button>
+        <button class="theme-btn" data-t="sawah" onclick="setTheme('sawah')">🌾 Sawah</button>
         <button class="theme-btn" data-t="padang" onclick="setTheme('padang')">⚽ Padang</button>
         <button class="theme-btn" data-t="kelas" onclick="setTheme('kelas')">🏫 Kelas</button>
         <button class="theme-btn" data-t="bulan" onclick="setTheme('bulan')">🌙 Bulan</button>
@@ -726,24 +745,55 @@
       </div>
     </div>
 
-    <div class="control-group">
-      <label>Makan Paksa</label>
+    <div class="control-group" id="colorGroup">
+      <label>Pilih Buah Anda (Merah jalan dulu)</label>
       <div class="segmented">
-        <button id="btnForceOn" class="active" onclick="setForce(true)">ON (Klasik)</button>
-        <button id="btnForceOff" onclick="setForce(false)">OFF (Santai)</button>
+        <button id="btnColorMerah" class="active" onclick="setPlayerColor('merah')">🔴 Merah</button>
+        <button id="btnColorPutih" onclick="setPlayerColor('putih')">⚪ Putih</button>
+      </div>
+    </div>
+
+    <div class="control-group" id="diffGroup">
+      <label>Tahap AI</label>
+      <div class="diff-grid">
+        <button class="diff-btn" data-d="easy" onclick="setDifficulty('easy')">Easy</button>
+        <button class="diff-btn active" data-d="medium" onclick="setDifficulty('medium')">Medium</button>
+        <button class="diff-btn" data-d="hard" onclick="setDifficulty('hard')">Hard</button>
+        <button class="diff-btn" data-d="veryhard" onclick="setDifficulty('veryhard')">Very Hard</button>
+      </div>
+    </div>
+
+    <div class="control-group">
+      <label>Peraturan Makan / Tarik Buah</label>
+      <div class="segmented">
+        <button id="btnRuleKlasik" class="active" onclick="setHuffRule(true)">Biasa (Tarik Buah)</button>
+        <button id="btnRuleSantai" onclick="setHuffRule(false)">Santai (OFF)</button>
       </div>
     </div>
 
     <button class="primary" onclick="resetGame()">Mula Semula / New Game</button>
 
     <div class="rules-note">
-      <strong>Peraturan Dam Haji:</strong><br/>
+      <strong>Peraturan:</strong><br/>
       • Buah biasa bergerak &amp; makan menyerong ke <strong>hadapan</strong>.<br/>
-      • Sampai baris hujung akan <strong>Naik Haji</strong> (♛): boleh luncur &amp; makan jarak jauh ke <strong>semua arah menyerong</strong>.<br/>
-      • Makan berantai berjalan automatik.
+      • Sampai baris hujung akan <strong>Naik Haji</strong> (♛): luncur &amp; makan jarak jauh ke <strong>semua arah menyerong</strong>.<br/>
+      • <strong>Mod Biasa:</strong> Jika tak makan bila ada peluang, buah itu akan <strong>ditarik (tiup)</strong>.
     </div>
   </aside>
 </main>
+
+<!-- Result Popup Modal -->
+<div id="resultModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+  <div class="modal-card">
+    <div id="modalIcon" class="modal-icon">🏆</div>
+    <h2 id="modalTitle" class="modal-title">BERJAYA!</h2>
+    <p id="modalDesc" class="modal-desc">Tahniah, anda menang perlawanan ini!</p>
+    <div class="modal-actions">
+      <button onclick="closeModal()">Lihat Papan</button>
+      <button class="primary" onclick="resetGame()">Main Lagi</button>
+    </div>
+  </div>
+</div>
 
 <script>
 (() => {
@@ -776,6 +826,13 @@
         gain.gain.setValueAtTime(0.18, now);
         gain.gain.exponentialRampToValueAtTime(0.001, now + 0.11);
         osc.start(now); osc.stop(now + 0.12);
+      } else if (type === "huff") {
+        osc.type = "sawtooth";
+        osc.frequency.setValueAtTime(260, now);
+        osc.frequency.exponentialRampToValueAtTime(95, now + 0.24);
+        gain.gain.setValueAtTime(0.18, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.26);
+        osc.start(now); osc.stop(now + 0.28);
       } else if (type === "haji") {
         osc.type = "sine";
         osc.frequency.setValueAtTime(440, now);
@@ -784,17 +841,37 @@
         gain.gain.setValueAtTime(0.2, now);
         gain.gain.exponentialRampToValueAtTime(0.001, now + 0.36);
         osc.start(now); osc.stop(now + 0.38);
+      } else if (type === "win") {
+        osc.type = "triangle";
+        osc.frequency.setValueAtTime(523.25, now);
+        osc.frequency.setValueAtTime(659.25, now + 0.11);
+        osc.frequency.setValueAtTime(783.99, now + 0.22);
+        osc.frequency.setValueAtTime(1046.5, now + 0.34);
+        gain.gain.setValueAtTime(0.22, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.65);
+        osc.start(now); osc.stop(now + 0.68);
+      } else if (type === "lose") {
+        osc.type = "triangle";
+        osc.frequency.setValueAtTime(349.23, now);
+        osc.frequency.setValueAtTime(311.13, now + 0.16);
+        osc.frequency.setValueAtTime(261.63, now + 0.32);
+        gain.gain.setValueAtTime(0.2, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.6);
+        osc.start(now); osc.stop(now + 0.62);
       }
     } catch (_) {}
   }
 
   // === State ===
   let N = 8;
-  let mode = "ai";
-  let forceCapture = true;
+  let mode = "ai";             // "ai" | "2p"
+  let humanColor = "merah";    // "merah" | "putih"
+  let difficulty = "medium";   // "easy" | "medium" | "hard" | "veryhard"
+  let huffRule = true;         // true = Biasa (Tarik Buah), false = Santai (OFF)
+
   let board = [];
-  let cells = [];        // cached DOM cells [r][c]
-  let pieceEls = new Map(); // id -> { slot, disc }
+  let cells = [];
+  let pieceEls = new Map();
   let nextPieceId = 1;
 
   let turn = 1;
@@ -805,20 +882,66 @@
   let lastMove = null;
   let gameOver = false;
   let aiTimer = null;
+  let modalTimer = null;
 
   const gridEl = document.getElementById("boardGrid");
   const pieceLayerEl = document.getElementById("pieceLayer");
   const turnTextEl = document.getElementById("turnText");
   const subTextEl = document.getElementById("subText");
+  const p1DotEl = document.getElementById("p1Dot");
+  const p2DotEl = document.getElementById("p2Dot");
+  const p1LabelEl = document.getElementById("p1Label");
+  const p2LabelEl = document.getElementById("p2Label");
   const p1CountEl = document.getElementById("p1Count");
   const p2CountEl = document.getElementById("p2Count");
-  const p2LabelEl = document.getElementById("p2Label");
   const btnMuteEl = document.getElementById("btnMute");
+  const diffGroupEl = document.getElementById("diffGroup");
+  const colorGroupEl = document.getElementById("colorGroup");
+
+  const resultModalEl = document.getElementById("resultModal");
+  const modalIconEl = document.getElementById("modalIcon");
+  const modalTitleEl = document.getElementById("modalTitle");
+  const modalDescEl = document.getElementById("modalDesc");
+
+  const diffLabels = {
+    easy: "Easy",
+    medium: "Medium",
+    hard: "Hard",
+    veryhard: "Very Hard"
+  };
+
+  function colorKey(p) {
+    if (mode === "2p") return p === 1 ? "merah" : "putih";
+    if (humanColor === "merah") return p === 1 ? "merah" : "putih";
+    return p === 1 ? "putih" : "merah";
+  }
+
+  function colorName(p) {
+    return colorKey(p) === "merah" ? "Merah" : "Putih";
+  }
+
+  function firstTurnPlayer() {
+    if (mode === "2p") return 1;
+    return humanColor === "merah" ? 1 : 2;
+  }
+
+  function updateScoreLabels() {
+    const c1 = colorKey(1);
+    const c2 = colorKey(2);
+    p1DotEl.className = `dot ${c1}`;
+    p2DotEl.className = `dot ${c2}`;
+    if (mode === "2p") {
+      p1LabelEl.textContent = "Merah (P1)";
+      p2LabelEl.textContent = "Putih (P2)";
+    } else {
+      p1LabelEl.textContent = `${colorName(1)} (Anda)`;
+      p2LabelEl.textContent = `${colorName(2)} (${diffLabels[difficulty]})`;
+    }
+  }
 
   function inBounds(r, c) { return r >= 0 && r < N && c >= 0 && c < N; }
   function isDark(r, c) { return (r + c) % 2 === 1; }
 
-  // Build static grid cells ONCE per board size change (no more innerHTML rebuilds!)
   function buildGrid() {
     gridEl.style.gridTemplateColumns = `repeat(${N}, 1fr)`;
     gridEl.style.gridTemplateRows = `repeat(${N}, 1fr)`;
@@ -845,20 +968,17 @@
     slot.style.transform = `translate(${c * 100}%, ${r * 100}%)`;
 
     const disc = document.createElement("div");
-    disc.className = `piece-disc p${piece.p}`;
+    disc.className = `piece-disc ${colorKey(piece.p)}`;
     slot.appendChild(disc);
     pieceLayerEl.appendChild(slot);
 
-    // Re-enable smooth slide transition after first paint
     requestAnimationFrame(() => slot.classList.remove("instant"));
-
     pieceEls.set(piece.id, { slot, disc });
   }
 
   function movePieceEl(piece, r, c) {
     const entry = pieceEls.get(piece.id);
-    if (!entry) return;
-    entry.slot.style.transform = `translate(${c * 100}%, ${r * 100}%)`;
+    if (entry) entry.slot.style.transform = `translate(${c * 100}%, ${r * 100}%)`;
   }
 
   function removePieceEl(piece) {
@@ -902,12 +1022,7 @@
     }
   }
 
-  // Update only classes on cached cells & pieces (zero DOM recreation!)
   function syncVisuals() {
-    const capPieces = (!lockPiece && forceCapture && !gameOver)
-      ? getAllCapturePieces(turn)
-      : [];
-    const capSet = new Set(capPieces.map(p => `${p.r},${p.c}`));
     const moveMap = new Map(validMoves.map(m => [`${m.r},${m.c}`, m]));
     const canInteract = !gameOver && (mode === "2p" || turn === 1);
 
@@ -929,18 +1044,15 @@
 
         if (piece) {
           const entry = pieceEls.get(piece.id);
-          if (entry) {
-            entry.disc.classList.toggle("must-capture", canInteract && capSet.has(key));
-            entry.disc.classList.toggle("selected-lift", !!isSel);
-          }
+          if (entry) entry.disc.classList.toggle("selected-lift", !!isSel);
         }
       }
     }
   }
 
-  // === Game Rules (Malaysian Dam Haji) ===
-  function getPieceCaptures(r, c, bannedSet = new Set()) {
-    const piece = board[r][c];
+  // === Game Rules ===
+  function getPieceCaptures(b, r, c, bannedSet = new Set()) {
+    const piece = b[r][c];
     if (!piece) return [];
     const caps = [];
     const dirs = piece.haji
@@ -951,7 +1063,7 @@
       for (const [dr, dc] of dirs) {
         const mr = r + dr, mc = c + dc;
         const lr = r + 2 * dr, lc = c + 2 * dc;
-        if (inBounds(lr, lc) && board[mr][mc] && board[mr][mc].p !== piece.p && !board[lr][lc]) {
+        if (inBounds(lr, lc) && b[mr][mc] && b[mr][mc].p !== piece.p && !b[lr][lc]) {
           if (!bannedSet.has(`${mr},${mc}`)) caps.push({ r: lr, c: lc, cap: { r: mr, c: mc } });
         }
       }
@@ -960,7 +1072,7 @@
         let cr = r + dr, cc = c + dc;
         let enemy = null;
         while (inBounds(cr, cc)) {
-          const cell = board[cr][cc];
+          const cell = b[cr][cc];
           if (cell === null) {
             if (enemy) caps.push({ r: cr, c: cc, cap: { r: enemy.r, c: enemy.c } });
           } else if (cell.p === piece.p) {
@@ -977,8 +1089,8 @@
     return caps;
   }
 
-  function getPieceSimpleMoves(r, c) {
-    const piece = board[r][c];
+  function getPieceSimpleMoves(b, r, c) {
+    const piece = b[r][c];
     if (!piece) return [];
     const moves = [];
     const dirs = piece.haji
@@ -988,12 +1100,12 @@
     if (!piece.haji) {
       for (const [dr, dc] of dirs) {
         const nr = r + dr, nc = c + dc;
-        if (inBounds(nr, nc) && !board[nr][nc]) moves.push({ r: nr, c: nc, cap: null });
+        if (inBounds(nr, nc) && !b[nr][nc]) moves.push({ r: nr, c: nc, cap: null });
       }
     } else {
       for (const [dr, dc] of dirs) {
         let nr = r + dr, nc = c + dc;
-        while (inBounds(nr, nc) && !board[nr][nc]) {
+        while (inBounds(nr, nc) && !b[nr][nc]) {
           moves.push({ r: nr, c: nc, cap: null });
           nr += dr; nc += dc;
         }
@@ -1002,11 +1114,11 @@
     return moves;
   }
 
-  function getAllCapturePieces(player) {
+  function getAllCapturePieces(b, player) {
     const list = [];
     for (let r = 0; r < N; r++) {
       for (let c = 0; c < N; c++) {
-        if (board[r][c] && board[r][c].p === player && getPieceCaptures(r, c).length > 0) {
+        if (b[r][c] && b[r][c].p === player && getPieceCaptures(b, r, c).length > 0) {
           list.push({ r, c });
         }
       }
@@ -1014,30 +1126,56 @@
     return list;
   }
 
-  function getAllLegalMoves(player) {
-    const capPieces = getAllCapturePieces(player);
+  function getAllLegalMoves(b, player, enforceCaps = false) {
+    const capPieces = getAllCapturePieces(b, player);
     const all = [];
-    if (forceCapture && capPieces.length > 0) {
+    if (enforceCaps && capPieces.length > 0) {
       for (const { r, c } of capPieces) {
-        for (const m of getPieceCaptures(r, c)) all.push({ from: { r, c }, to: m });
+        for (const m of getPieceCaptures(b, r, c)) all.push({ from: { r, c }, to: m });
       }
       return all;
     }
     for (let r = 0; r < N; r++) {
       for (let c = 0; c < N; c++) {
-        if (board[r][c] && board[r][c].p === player) {
-          for (const m of getPieceCaptures(r, c)) all.push({ from: { r, c }, to: m });
-          for (const m of getPieceSimpleMoves(r, c)) all.push({ from: { r, c }, to: m });
+        if (b[r][c] && b[r][c].p === player) {
+          for (const m of getPieceCaptures(b, r, c)) all.push({ from: { r, c }, to: m });
+          for (const m of getPieceSimpleMoves(b, r, c)) all.push({ from: { r, c }, to: m });
         }
       }
     }
     return all;
   }
 
+  function cloneBoard(b) {
+    return b.map(row => row.map(cell => cell ? { p: cell.p, haji: cell.haji } : null));
+  }
+
   function bannedKeySet() {
     return new Set(capturedInChain.map(p => `${p.r},${p.c}`));
   }
 
+  function setSub(text, isAlert = false) {
+    subTextEl.textContent = text;
+    subTextEl.classList.toggle("alert", isAlert);
+  }
+
+  function openResultModal({ icon, title, desc, isLose }) {
+    modalIconEl.textContent = icon;
+    modalTitleEl.textContent = title;
+    modalTitleEl.classList.toggle("lose", !!isLose);
+    modalDescEl.textContent = desc;
+    modalTimer = setTimeout(() => {
+      resultModalEl.classList.add("open");
+      playTone(isLose ? "lose" : "win");
+    }, 350);
+  }
+
+  window.closeModal = () => {
+    if (modalTimer) clearTimeout(modalTimer);
+    resultModalEl.classList.remove("open");
+  };
+
+  // === Player Click ===
   function handleCellClick(r, c) {
     if (gameOver) return;
     if (mode === "ai" && turn === 2) return;
@@ -1061,24 +1199,17 @@
       return;
     }
 
-    const capPieces = getAllCapturePieces(turn);
-    if (forceCapture && capPieces.length > 0) {
-      const canThisCap = capPieces.some(p => p.r === r && p.c === c);
-      if (!canThisCap) {
-        subTextEl.textContent = "Makan paksa! Pilih buah yang menyala.";
-        syncVisuals();
-        return;
-      }
-      selected = { r, c };
-      validMoves = getPieceCaptures(r, c);
-    } else {
-      selected = { r, c };
-      validMoves = [...getPieceCaptures(r, c), ...getPieceSimpleMoves(r, c)];
-    }
+    selected = { r, c };
+    validMoves = [...getPieceCaptures(board, r, c), ...getPieceSimpleMoves(board, r, c)];
     syncVisuals();
   }
 
   function executeMove(fr, fc, move) {
+    const movingPlayer = turn;
+    const missedCapPieces = (!lockPiece && huffRule && !move.cap)
+      ? getAllCapturePieces(board, movingPlayer)
+      : [];
+
     const piece = board[fr][fc];
     board[move.r][move.c] = piece;
     board[fr][fc] = null;
@@ -1107,16 +1238,29 @@
       }
     }
 
+    let huffedMsg = "";
+    if (missedCapPieces.length > 0) {
+      const movedWasCap = missedCapPieces.some(p => p.r === fr && p.c === fc);
+      const targetPos = movedWasCap ? { r: move.r, c: move.c } : missedCapPieces[0];
+      const targetPiece = board[targetPos.r][targetPos.c];
+      if (targetPiece) {
+        board[targetPos.r][targetPos.c] = null;
+        removePieceEl(targetPiece);
+        playTone("huff");
+        huffedMsg = `Terlepas makan! Buah ${colorName(movingPlayer)} ditarik.`;
+      }
+    }
+
     if (didCapture && !promoted) {
-      const nextCaps = getPieceCaptures(move.r, move.c, bannedKeySet());
+      const nextCaps = getPieceCaptures(board, move.r, move.c, bannedKeySet());
       if (nextCaps.length > 0) {
         lockPiece = { r: move.r, c: move.c };
         selected = { r: move.r, c: move.c };
         validMoves = nextCaps;
-        subTextEl.textContent = "Makan berantai! Teruskan lompatan.";
+        setSub("Makan berantai! Teruskan lompatan.");
         syncVisuals();
         if (mode === "ai" && turn === 2) {
-          aiTimer = setTimeout(() => aiStep(), 380);
+          aiTimer = setTimeout(() => aiStep(), 360);
         }
         return;
       }
@@ -1133,52 +1277,195 @@
       return;
     }
 
-    updateStatus();
+    updateStatus(huffedMsg);
     syncVisuals();
 
     if (mode === "ai" && turn === 2 && !gameOver) {
-      aiTimer = setTimeout(() => aiStep(), 440);
+      const delay = difficulty === "veryhard" ? 280 : 420;
+      aiTimer = setTimeout(() => aiStep(), delay);
     }
+  }
+
+  // === AI (Easy / Medium / Hard / Very Hard) ===
+  function evaluateBoard(b, advMode) {
+    let score = 0;
+    const mid = (N - 1) / 2;
+    let p1Pieces = 0, p2Pieces = 0;
+
+    for (let r = 0; r < N; r++) {
+      for (let c = 0; c < N; c++) {
+        const piece = b[r][c];
+        if (!piece) continue;
+        const val = piece.haji ? (advMode ? 520 : 450) : 100;
+        let pos = 0;
+
+        if (!piece.haji) {
+          const advance = piece.p === 2 ? r : (N - 1 - r);
+          pos += advance * (advMode ? 7 : 4);
+          if (advMode && ((piece.p === 2 && r === 0) || (piece.p === 1 && r === N - 1))) {
+            pos += 16;
+          }
+        }
+        if (advMode) {
+          const distMid = Math.abs(c - mid);
+          pos += (mid - distMid) * 3.5;
+          if (c === 0 || c === N - 1) pos += 6;
+        }
+
+        if (piece.p === 2) {
+          p2Pieces++;
+          score += val + pos;
+        } else {
+          p1Pieces++;
+          score -= val + pos;
+        }
+      }
+    }
+
+    if (p1Pieces === 0) return 99999;
+    if (p2Pieces === 0) return -99999;
+    return score;
+  }
+
+  function applySimMove(b, fr, fc, move, bannedSet) {
+    const piece = b[fr][fc];
+    b[move.r][move.c] = piece;
+    b[fr][fc] = null;
+
+    let didCap = false;
+    const nextBanned = new Set(bannedSet);
+    if (move.cap) {
+      didCap = true;
+      b[move.cap.r][move.cap.c] = null;
+      nextBanned.add(`${move.cap.r},${move.cap.c}`);
+    }
+
+    let promoted = false;
+    if (!piece.haji && ((piece.p === 1 && move.r === 0) || (piece.p === 2 && move.r === N - 1))) {
+      piece.haji = true;
+      promoted = true;
+    }
+
+    const canChain = didCap && !promoted && getPieceCaptures(b, move.r, move.c, nextBanned).length > 0;
+    return { canChain, nextPos: { r: move.r, c: move.c }, nextBanned };
+  }
+
+  let searchDeadline = 0;
+
+  function minimax(b, depth, alpha, beta, player, chainPos, bannedSet, advMode) {
+    if (performance.now() > searchDeadline) {
+      return evaluateBoard(b, advMode);
+    }
+
+    const moves = chainPos
+      ? getPieceCaptures(b, chainPos.r, chainPos.c, bannedSet).map(m => ({ from: chainPos, to: m }))
+      : getAllLegalMoves(b, player, huffRule);
+
+    if (moves.length === 0) return player === 2 ? -99990 - depth : 99990 + depth;
+    if (depth <= 0 && !chainPos) return evaluateBoard(b, advMode);
+
+    if (moves.length > 1) {
+      moves.sort((a, z) => (z.to.cap ? 1 : 0) - (a.to.cap ? 1 : 0));
+    }
+
+    const maximizing = player === 2;
+    let best = maximizing ? -Infinity : Infinity;
+
+    for (const m of moves) {
+      const nextBoard = cloneBoard(b);
+      const res = applySimMove(nextBoard, m.from.r, m.from.c, m.to, bannedSet);
+      const val = minimax(
+        nextBoard,
+        res.canChain ? depth : depth - 1,
+        alpha,
+        beta,
+        res.canChain ? player : (player === 1 ? 2 : 1),
+        res.canChain ? res.nextPos : null,
+        res.canChain ? res.nextBanned : new Set(),
+        advMode
+      );
+
+      if (maximizing) {
+        if (val > best) best = val;
+        if (val > alpha) alpha = val;
+      } else {
+        if (val < best) best = val;
+        if (val < beta) beta = val;
+      }
+      if (beta <= alpha) break;
+    }
+    return best;
   }
 
   function aiStep() {
     if (gameOver || turn !== 2) return;
 
-    if (lockPiece) {
-      const caps = getPieceCaptures(lockPiece.r, lockPiece.c, bannedKeySet());
-      if (caps.length > 0) {
-        const pick = caps[Math.floor(Math.random() * caps.length)];
-        executeMove(lockPiece.r, lockPiece.c, pick);
-      }
-      return;
-    }
+    const moves = lockPiece
+      ? getPieceCaptures(board, lockPiece.r, lockPiece.c, bannedKeySet()).map(m => ({ from: lockPiece, to: m }))
+      : getAllLegalMoves(board, 2, huffRule);
 
-    const legal = getAllLegalMoves(2);
-    if (legal.length === 0) {
+    if (moves.length === 0) {
       checkGameOver();
       syncVisuals();
       return;
     }
 
-    let bestScore = -9999;
-    let bestMoves = [];
-    for (const m of legal) {
-      let score = Math.random() * 1.5;
-      const piece = board[m.from.r][m.from.c];
-      if (m.to.cap) score += 20;
-      if (!piece.haji && m.to.r === N - 1) score += 15;
-      if (!piece.haji) score += (m.to.r - m.from.r) * 1.2;
-      if (m.to.c === 0 || m.to.c === N - 1) score += 1.5;
+    let chosen;
 
-      if (score > bestScore + 0.01) {
-        bestScore = score;
-        bestMoves = [m];
-      } else if (Math.abs(score - bestScore) <= 0.01) {
-        bestMoves.push(m);
+    if (difficulty === "easy") {
+      chosen = moves[Math.floor(Math.random() * moves.length)];
+    } else if (difficulty === "medium") {
+      let bestScore = -9999;
+      let bestMoves = [];
+      for (const m of moves) {
+        let score = Math.random() * 1.5;
+        const piece = board[m.from.r][m.from.c];
+        if (m.to.cap) score += 20;
+        if (!piece.haji && m.to.r === N - 1) score += 15;
+        if (!piece.haji) score += (m.to.r - m.from.r) * 1.2;
+        if (m.to.c === 0 || m.to.c === N - 1) score += 1.5;
+        if (score > bestScore + 0.01) {
+          bestScore = score;
+          bestMoves = [m];
+        } else if (Math.abs(score - bestScore) <= 0.01) {
+          bestMoves.push(m);
+        }
       }
+      chosen = bestMoves[Math.floor(Math.random() * bestMoves.length)];
+    } else {
+      const advMode = difficulty === "veryhard";
+      const depth = advMode ? (N === 12 ? 3 : 4) : (N === 12 ? 2 : 3);
+      searchDeadline = performance.now() + (advMode ? 550 : 280);
+
+      let bestVal = -Infinity;
+      let bestMoves = [];
+      const curBanned = lockPiece ? bannedKeySet() : new Set();
+
+      moves.sort((a, z) => (z.to.cap ? 1 : 0) - (a.to.cap ? 1 : 0));
+
+      for (const m of moves) {
+        const nextBoard = cloneBoard(board);
+        const res = applySimMove(nextBoard, m.from.r, m.from.c, m.to, curBanned);
+        const val = minimax(
+          nextBoard,
+          res.canChain ? depth : depth - 1,
+          -Infinity,
+          Infinity,
+          res.canChain ? 2 : 1,
+          res.canChain ? res.nextPos : null,
+          res.canChain ? res.nextBanned : new Set(),
+          advMode
+        );
+        if (val > bestVal + 0.5) {
+          bestVal = val;
+          bestMoves = [m];
+        } else if (Math.abs(val - bestVal) <= 0.5) {
+          bestMoves.push(m);
+        }
+      }
+      chosen = bestMoves[Math.floor(Math.random() * bestMoves.length)];
     }
 
-    const chosen = bestMoves[Math.floor(Math.random() * bestMoves.length)];
     executeMove(chosen.from.r, chosen.from.c, chosen.to);
   }
 
@@ -1198,38 +1485,74 @@
     p1CountEl.textContent = p1;
     p2CountEl.textContent = p2;
 
-    if (p1 === 0 || getAllLegalMoves(1).length === 0) {
+    if (p1 === 0 || getAllLegalMoves(board, 1, false).length === 0) {
       gameOver = true;
-      turnTextEl.textContent = mode === "ai" ? "Gading (AI) Menang!" : "Gading Menang!";
-      subTextEl.textContent = "Permainan tamat — tekan Mula Semula.";
+      if (mode === "ai") {
+        turnTextEl.textContent = "Kalah — Cuba Lagi!";
+        setSub(`Komputer (${colorName(2)}) menang.`);
+        openResultModal({
+          icon: "😔",
+          title: "KALAH — Cuba Lagi!",
+          desc: `AI (${colorName(2)} · ${diffLabels[difficulty]}) menang kali ini. Baki buah: ${p2}.`,
+          isLose: true
+        });
+      } else {
+        turnTextEl.textContent = `${colorName(2)} Menang! 🎉`;
+        setSub("Permainan tamat — tekan Main Lagi.");
+        openResultModal({
+          icon: "🏆",
+          title: `${colorName(2)} Menang!`,
+          desc: `Tahniah kepada pemain ${colorName(2)}! Baki buah: ${p2}.`,
+          isLose: false
+        });
+      }
       return true;
     }
-    if (p2 === 0 || getAllLegalMoves(2).length === 0) {
+
+    if (p2 === 0 || getAllLegalMoves(board, 2, false).length === 0) {
       gameOver = true;
-      turnTextEl.textContent = "Merah Menang! 🎉";
-      subTextEl.textContent = "Syabas! Tekan Mula Semula untuk main lagi.";
+      if (mode === "ai") {
+        turnTextEl.textContent = "Berjaya! Anda Menang 🎉";
+        setSub("Syabas! Anda tewaskan komputer.");
+        openResultModal({
+          icon: "🏆",
+          title: "BERJAYA! 🎉",
+          desc: `Tahniah! ${colorName(1)} berjaya tewaskan AI (${diffLabels[difficulty]}). Baki buah: ${p1}.`,
+          isLose: false
+        });
+      } else {
+        turnTextEl.textContent = `${colorName(1)} Menang! 🎉`;
+        setSub("Permainan tamat — tekan Main Lagi.");
+        openResultModal({
+          icon: "🏆",
+          title: `${colorName(1)} Menang!`,
+          desc: `Tahniah kepada pemain ${colorName(1)}! Baki buah: ${p1}.`,
+          isLose: false
+        });
+      }
       return true;
     }
     return false;
   }
 
-  function updateStatus() {
+  function updateStatus(huffedMsg = "") {
     const { p1, p2 } = countPieces();
     p1CountEl.textContent = p1;
     p2CountEl.textContent = p2;
 
-    if (turn === 1) {
-      turnTextEl.textContent = "Giliran Merah";
-      const caps = getAllCapturePieces(1);
-      subTextEl.textContent = (forceCapture && caps.length > 0)
-        ? "Makan paksa! Ada buah boleh dimakan."
-        : "Pilih buah untuk bergerak.";
+    const activeName = colorName(turn);
+    if (mode === "ai" && turn === 2) {
+      turnTextEl.textContent = `${activeName} (${diffLabels[difficulty]}) berfikir…`;
     } else {
-      turnTextEl.textContent = mode === "ai" ? "Gading (AI) berfikir…" : "Giliran Gading";
-      const caps = getAllCapturePieces(2);
-      subTextEl.textContent = mode === "ai"
-        ? "Menunggu langkah komputer..."
-        : (forceCapture && caps.length > 0 ? "Makan paksa! Ada buah boleh dimakan." : "Pilih buah untuk bergerak.");
+      turnTextEl.textContent = `Giliran ${activeName}`;
+    }
+
+    if (huffedMsg) {
+      setSub(huffedMsg, true);
+    } else if (mode === "ai" && turn === 2) {
+      setSub("Menunggu langkah komputer...");
+    } else {
+      setSub("Pilih buah untuk bergerak.");
     }
   }
 
@@ -1259,36 +1582,66 @@
     mode = m;
     document.getElementById("btnAI").classList.toggle("active", m === "ai");
     document.getElementById("btn2P").classList.toggle("active", m === "2p");
-    p2LabelEl.textContent = m === "ai" ? "Gading (AI)" : "Gading (P2)";
+    diffGroupEl.classList.toggle("hidden", m !== "ai");
+    colorGroupEl.classList.toggle("hidden", m !== "ai");
+    updateScoreLabels();
     resetGame();
   };
 
-  window.setForce = (f) => {
-    forceCapture = f;
-    document.getElementById("btnForceOn").classList.toggle("active", f);
-    document.getElementById("btnForceOff").classList.toggle("active", !f);
+  window.setPlayerColor = (c) => {
+    humanColor = c;
+    document.getElementById("btnColorMerah").classList.toggle("active", c === "merah");
+    document.getElementById("btnColorPutih").classList.toggle("active", c === "putih");
+    updateScoreLabels();
+    resetGame();
+  };
+
+  window.setDifficulty = (d) => {
+    difficulty = d;
+    try { localStorage.setItem("damhaji_diff", d); } catch (_) {}
+    document.querySelectorAll(".diff-btn").forEach(btn => {
+      btn.classList.toggle("active", btn.dataset.d === d);
+    });
+    updateScoreLabels();
     updateStatus();
-    syncVisuals();
+  };
+
+  window.setHuffRule = (enabled) => {
+    huffRule = enabled;
+    document.getElementById("btnRuleKlasik").classList.toggle("active", enabled);
+    document.getElementById("btnRuleSantai").classList.toggle("active", !enabled);
+    updateStatus();
   };
 
   window.resetGame = () => {
     if (aiTimer) clearTimeout(aiTimer);
-    turn = 1;
+    if (modalTimer) clearTimeout(modalTimer);
+    resultModalEl.classList.remove("open");
+    turn = firstTurnPlayer();
     selected = null;
     lockPiece = null;
     capturedInChain = [];
     validMoves = [];
     lastMove = null;
     gameOver = false;
+    updateScoreLabels();
     initBoard();
     updateStatus();
     syncVisuals();
+
+    if (mode === "ai" && turn === 2) {
+      aiTimer = setTimeout(() => aiStep(), 550);
+    }
   };
 
-  // Load saved theme or default to sawah padi
   let savedTheme = "sawah";
-  try { savedTheme = localStorage.getItem("damhaji_theme") || "sawah"; } catch (_) {}
+  let savedDiff = "medium";
+  try {
+    savedTheme = localStorage.getItem("damhaji_theme") || "sawah";
+    savedDiff = localStorage.getItem("damhaji_diff") || "medium";
+  } catch (_) {}
   setTheme(savedTheme);
+  setDifficulty(savedDiff);
   buildGrid();
   resetGame();
 })();
