@@ -15,10 +15,16 @@
     --putih: #f7f7f5;
     --putih-rim: #b8b8b0;
     --putih-hi: #ffffff;
-    --panel: rgba(34, 20, 11, 0.9);
+    --panel: rgba(34, 20, 11, 0.92);
     --text: #f6ebd4;
     --muted: #c8b08a;
-    --board-size: min(94vw, 55dvh, 600px);
+    --board-size: min(94vw, 56vh, 600px);
+  }
+
+  @supports (height: 100dvh) {
+    :root {
+      --board-size: min(94vw, 56dvh, 600px);
+    }
   }
 
   * {
@@ -29,15 +35,20 @@
   html, body {
     margin: 0;
     padding: 0;
+    min-height: 100vh;
     min-height: 100dvh;
     font-family: "Georgia", "Times New Roman", serif;
     color: var(--text);
     overflow-x: hidden;
     background-color: #1e130c;
+    background-image:
+      radial-gradient(circle at 50% 18%, rgba(217,164,65,0.14), transparent 60%),
+      repeating-linear-gradient(45deg, rgba(217,164,65,0.045) 0 2px, transparent 2px 26px),
+      repeating-linear-gradient(-45deg, rgba(217,164,65,0.045) 0 2px, transparent 2px 26px),
+      radial-gradient(circle at 50% 50%, #2c1b10 0%, #1e130c 100%);
   }
 
   body {
-    position: relative;
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -46,140 +57,6 @@
       max(10px, env(safe-area-inset-right))
       max(24px, env(safe-area-inset-bottom))
       max(10px, env(safe-area-inset-left));
-  }
-
-  /* === BACKGROUND BEHIND BOARD === */
-  .bg-scene {
-    position: fixed;
-    inset: 0;
-    z-index: -1;
-    pointer-events: none;
-    overflow: hidden;
-  }
-
-  /* 1. Sawah Padi */
-  body[data-theme="sawah"] .bg-scene {
-    background: linear-gradient(180deg,
-      #ea8042 0%,
-      #f6c25b 32%,
-      #d8df84 48%,
-      #84b537 53%,
-      #599124 70%,
-      #345f18 100%);
-  }
-  body[data-theme="sawah"] .bg-scene::before {
-    content: "";
-    position: absolute;
-    left: 50%;
-    top: 20%;
-    width: 150px;
-    height: 150px;
-    transform: translateX(-50%);
-    border-radius: 50%;
-    background: radial-gradient(circle, #fff7d1 0%, rgba(255,214,102,0.75) 55%, rgba(255,180,70,0) 75%);
-  }
-  body[data-theme="sawah"] .bg-scene::after {
-    content: "";
-    position: absolute;
-    inset: 49% -10% 0 -10%;
-    background:
-      repeating-linear-gradient(176deg, rgba(255,235,130,0.16) 0 3px, transparent 3px 26px),
-      radial-gradient(ellipse 65% 22% at 20% 0%, #2e541c 0%, transparent 72%),
-      radial-gradient(ellipse 70% 24% at 85% 4%, #264818 0%, transparent 72%);
-  }
-
-  /* 2. Padang Sekolah */
-  body[data-theme="padang"] .bg-scene {
-    background: linear-gradient(180deg,
-      #469ee3 0%,
-      #86c9f5 36%,
-      #cfedff 47%,
-      #4aa844 48%,
-      #3b8f36 74%,
-      #2b7027 100%);
-  }
-  body[data-theme="padang"] .bg-scene::before {
-    content: "";
-    position: absolute;
-    inset: 0;
-    background:
-      radial-gradient(ellipse 90px 28px at 18% 16%, rgba(255,255,255,0.85) 60%, transparent 62%),
-      radial-gradient(ellipse 60px 22px at 22% 13%, rgba(255,255,255,0.85) 60%, transparent 62%),
-      radial-gradient(ellipse 110px 30px at 78% 19%, rgba(255,255,255,0.8) 60%, transparent 62%),
-      radial-gradient(ellipse 65px 24px at 74% 16%, rgba(255,255,255,0.8) 60%, transparent 62%);
-  }
-  body[data-theme="padang"] .bg-scene::after {
-    content: "";
-    position: absolute;
-    inset: 48% 0 0 0;
-    background:
-      linear-gradient(180deg, rgba(255,255,255,0.68) 0 3px, transparent 3px),
-      repeating-linear-gradient(90deg, rgba(255,255,255,0.06) 0 48px, transparent 48px 96px);
-  }
-
-  /* 3. Kelas (Papan Hijau) */
-  body[data-theme="kelas"] .bg-scene {
-    background:
-      radial-gradient(circle at 50% 35%, rgba(255,255,255,0.08), transparent 62%),
-      linear-gradient(180deg, #2b5944 0%, #1d4030 76%, #8f5c34 76%, #6f4321 82%, #e8dcc2 82%, #d4c4a1 100%);
-  }
-  body[data-theme="kelas"] .bg-scene::before {
-    content: "";
-    position: absolute;
-    inset: 0 0 24% 0;
-    background:
-      repeating-linear-gradient(0deg, rgba(255,255,255,0.04) 0 1px, transparent 1px 36px),
-      radial-gradient(ellipse 35% 18% at 22% 28%, rgba(255,255,255,0.07), transparent 70%),
-      radial-gradient(ellipse 28% 15% at 76% 42%, rgba(255,255,255,0.06), transparent 70%);
-  }
-
-  /* 4. Bulan */
-  body[data-theme="bulan"] .bg-scene {
-    background:
-      radial-gradient(ellipse 110% 36% at 50% 102%, #6d7385 0%, #4b5060 54%, #2d3140 72%, transparent 73%),
-      radial-gradient(circle at 50% 15%, rgba(160,190,255,0.16), transparent 55%),
-      linear-gradient(180deg, #060914 0%, #0d1630 55%, #192447 100%);
-  }
-  body[data-theme="bulan"] .bg-scene::before {
-    content: "";
-    position: absolute;
-    inset: 0 0 30% 0;
-    background-image:
-      radial-gradient(2px 2px at 12% 14%, #fff, transparent),
-      radial-gradient(1.5px 1.5px at 26% 28%, #dbe7ff, transparent),
-      radial-gradient(2px 2px at 38% 10%, #fff, transparent),
-      radial-gradient(1.5px 1.5px at 52% 22%, #fff8d6, transparent),
-      radial-gradient(2px 2px at 67% 12%, #fff, transparent),
-      radial-gradient(1.5px 1.5px at 81% 24%, #dbe7ff, transparent),
-      radial-gradient(2px 2px at 90% 16%, #fff, transparent),
-      radial-gradient(1.5px 1.5px at 8% 42%, #fff, transparent),
-      radial-gradient(2px 2px at 74% 38%, #fff8d6, transparent),
-      radial-gradient(1.5px 1.5px at 31% 45%, #fff, transparent),
-      radial-gradient(2px 2px at 93% 48%, #dbe7ff, transparent);
-  }
-  body[data-theme="bulan"] .bg-scene::after {
-    content: "";
-    position: absolute;
-    right: 8%;
-    top: 6%;
-    width: 96px;
-    height: 96px;
-    border-radius: 50%;
-    background:
-      radial-gradient(circle at 30% 35%, rgba(120,130,150,0.35) 14%, transparent 15%),
-      radial-gradient(circle at 68% 62%, rgba(120,130,150,0.3) 18%, transparent 19%),
-      radial-gradient(circle at 35% 30%, #ffffff, #d9e0f0 55%, #9ca7c4 100%);
-    box-shadow: 0 0 38px rgba(215,228,255,0.45);
-  }
-
-  /* 5. Klasik (Songket / Kayu) */
-  body[data-theme="klasik"] .bg-scene {
-    background-color: #1e130c;
-    background-image:
-      radial-gradient(circle at 50% 18%, rgba(217,164,65,0.14), transparent 60%),
-      repeating-linear-gradient(45deg, rgba(217,164,65,0.045) 0 2px, transparent 2px 26px),
-      repeating-linear-gradient(-45deg, rgba(217,164,65,0.045) 0 2px, transparent 2px 26px),
-      radial-gradient(circle at 50% 50%, #2c1b10 0%, #1e130c 100%);
   }
 
   /* === HEADER === */
@@ -222,12 +99,18 @@
   }
 
   @media (min-width: 640px) and (max-width: 899px) {
-    :root { --board-size: min(88vw, 60dvh, 620px); }
+    :root { --board-size: min(88vw, 62vh, 620px); }
+    @supports (height: 100dvh) {
+      :root { --board-size: min(88vw, 62dvh, 620px); }
+    }
     .app { gap: 16px; }
   }
 
   @media (min-width: 900px) {
-    :root { --board-size: min(62vw, 78dvh, 620px); }
+    :root { --board-size: min(62vw, 78vh, 620px); }
+    @supports (height: 100dvh) {
+      :root { --board-size: min(62vw, 78dvh, 620px); }
+    }
     header { margin-bottom: 14px; }
     .app {
       grid-template-columns: auto 340px;
@@ -267,7 +150,14 @@
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 10px;
+    gap: 8px;
+  }
+
+  .hud-actions {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-shrink: 0;
   }
 
   #turnText {
@@ -288,16 +178,28 @@
     font-weight: bold;
   }
 
-  .mute-btn {
-    flex-shrink: 0;
-    width: 44px;
+  .icon-btn {
+    min-width: 44px;
     height: 44px;
-    padding: 0;
+    padding: 0 10px;
     display: flex;
     align-items: center;
     justify-content: center;
-    font-size: 1.15rem;
+    font-size: 0.88rem;
     border-radius: 9px;
+    gap: 4px;
+  }
+
+  .mute-btn {
+    width: 44px;
+    padding: 0;
+    font-size: 1.12rem;
+  }
+
+  button:disabled {
+    opacity: 0.42;
+    cursor: not-allowed;
+    transform: none !important;
   }
 
   .scores {
@@ -347,6 +249,9 @@
       inset 0 -4px 12px rgba(0,0,0,0.6);
     width: var(--board-size);
     height: var(--board-size);
+    min-width: 240px;
+    min-height: 240px;
+    aspect-ratio: 1 / 1;
   }
 
   .board-wrap {
@@ -543,12 +448,6 @@
     gap: 5px;
   }
 
-  .theme-grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 6px;
-  }
-
   button {
     font-family: inherit;
     font-size: 0.84rem;
@@ -563,7 +462,7 @@
     touch-action: manipulation;
   }
 
-  .theme-btn, .diff-btn {
+  .diff-btn {
     font-size: 0.76rem;
     min-height: 36px;
     padding: 5px 4px;
@@ -571,9 +470,9 @@
   }
 
   @media (hover: hover) {
-    button:hover { background: rgba(217,164,65,0.18); }
+    button:hover:not(:disabled) { background: rgba(217,164,65,0.18); }
   }
-  button:active { transform: scale(0.96); }
+  button:active:not(:disabled) { transform: scale(0.96); }
 
   button.active {
     background: linear-gradient(135deg, #c9922c, #996917);
@@ -676,9 +575,7 @@
   }
 </style>
 </head>
-<body data-theme="sawah">
-
-<div class="bg-scene" aria-hidden="true"></div>
+<body>
 
 <header>
   <h1>DAM HAJI TRADISI</h1>
@@ -693,7 +590,10 @@
         <div id="turnText">Giliran Merah</div>
         <div id="subText">Pilih buah untuk bergerak</div>
       </div>
-      <button id="btnMute" class="mute-btn" onclick="toggleMute()" aria-label="Bunyi">🔊</button>
+      <div class="hud-actions">
+        <button id="btnUndo" class="icon-btn" onclick="undoMove()" aria-label="Undo langkah" disabled>↩ Undo</button>
+        <button id="btnMute" class="icon-btn mute-btn" onclick="toggleMute()" aria-label="Bunyi">🔊</button>
+      </div>
     </div>
 
     <div class="scores">
@@ -718,17 +618,6 @@
 
   <!-- Controls -->
   <aside class="controls">
-    <div class="control-group">
-      <label>Latar Belakang Papan</label>
-      <div class="theme-grid">
-        <button class="theme-btn" data-t="sawah" onclick="setTheme('sawah')">🌾 Sawah</button>
-        <button class="theme-btn" data-t="padang" onclick="setTheme('padang')">⚽ Padang</button>
-        <button class="theme-btn" data-t="kelas" onclick="setTheme('kelas')">🏫 Kelas</button>
-        <button class="theme-btn" data-t="bulan" onclick="setTheme('bulan')">🌙 Bulan</button>
-        <button class="theme-btn" data-t="klasik" onclick="setTheme('klasik')">🪵 Klasik</button>
-      </div>
-    </div>
-
     <div class="control-group">
       <label>Saiz Papan</label>
       <div class="segmented">
@@ -873,6 +762,7 @@
   let cells = [];
   let pieceEls = new Map();
   let nextPieceId = 1;
+  let history = [];            // undo snapshots
 
   let turn = 1;
   let selected = null;
@@ -894,6 +784,7 @@
   const p2LabelEl = document.getElementById("p2Label");
   const p1CountEl = document.getElementById("p1Count");
   const p2CountEl = document.getElementById("p2Count");
+  const btnUndoEl = document.getElementById("btnUndo");
   const btnMuteEl = document.getElementById("btnMute");
   const diffGroupEl = document.getElementById("diffGroup");
   const colorGroupEl = document.getElementById("colorGroup");
@@ -968,12 +859,29 @@
     slot.style.transform = `translate(${c * 100}%, ${r * 100}%)`;
 
     const disc = document.createElement("div");
-    disc.className = `piece-disc ${colorKey(piece.p)}`;
+    disc.className = `piece-disc ${colorKey(piece.p)}${piece.haji ? " haji" : ""}`;
+    if (piece.haji) {
+      const crown = document.createElement("span");
+      crown.className = "crown";
+      crown.textContent = "♛";
+      disc.appendChild(crown);
+    }
     slot.appendChild(disc);
     pieceLayerEl.appendChild(slot);
 
     requestAnimationFrame(() => slot.classList.remove("instant"));
     pieceEls.set(piece.id, { slot, disc });
+  }
+
+  function rebuildPieceEls() {
+    pieceLayerEl.innerHTML = "";
+    pieceEls.clear();
+    for (let r = 0; r < N; r++) {
+      for (let c = 0; c < N; c++) {
+        const piece = board[r][c];
+        if (piece) createPieceEl(piece, r, c);
+      }
+    }
   }
 
   function movePieceEl(piece, r, c) {
@@ -1001,8 +909,6 @@
   }
 
   function initBoard() {
-    pieceLayerEl.innerHTML = "";
-    pieceEls.clear();
     nextPieceId = 1;
     board = Array.from({ length: N }, () => Array(N).fill(null));
     const rowsPerSide = N === 12 ? 5 : 3;
@@ -1014,13 +920,61 @@
         if (r < rowsPerSide) p = 2;
         else if (r >= N - rowsPerSide) p = 1;
         if (p) {
-          const piece = { id: nextPieceId++, p, haji: false };
-          board[r][c] = piece;
-          createPieceEl(piece, r, c);
+          board[r][c] = { id: nextPieceId++, p, haji: false };
         }
       }
     }
+    rebuildPieceEls();
   }
+
+  // === Undo History Helpers ===
+  function cloneLiveBoard(b) {
+    return b.map(row => row.map(cell => cell ? { id: cell.id, p: cell.p, haji: cell.haji } : null));
+  }
+
+  function saveSnapshot() {
+    history.push({
+      board: cloneLiveBoard(board),
+      turn,
+      lockPiece: lockPiece ? { ...lockPiece } : null,
+      capturedInChain: capturedInChain.map(p => ({ ...p })),
+      lastMove: lastMove ? { from: { ...lastMove.from }, to: { ...lastMove.to } } : null
+    });
+    if (history.length > 60) history.shift();
+    updateUndoBtn();
+  }
+
+  function updateUndoBtn() {
+    btnUndoEl.disabled = history.length === 0;
+  }
+
+  window.undoMove = () => {
+    if (history.length === 0) return;
+    if (aiTimer) clearTimeout(aiTimer);
+    if (modalTimer) clearTimeout(modalTimer);
+    resultModalEl.classList.remove("open");
+
+    const snap = history.pop();
+    board = cloneLiveBoard(snap.board);
+    turn = snap.turn;
+    lockPiece = snap.lockPiece ? { ...snap.lockPiece } : null;
+    capturedInChain = snap.capturedInChain.map(p => ({ ...p }));
+    lastMove = snap.lastMove ? { from: { ...snap.lastMove.from }, to: { ...snap.lastMove.to } } : null;
+    gameOver = false;
+
+    if (lockPiece) {
+      selected = { ...lockPiece };
+      validMoves = getPieceCaptures(board, lockPiece.r, lockPiece.c, bannedKeySet());
+    } else {
+      selected = null;
+      validMoves = [];
+    }
+
+    rebuildPieceEls();
+    updateStatus("Langkah diundurkan (Undo).");
+    syncVisuals();
+    updateUndoBtn();
+  };
 
   function syncVisuals() {
     const moveMap = new Map(validMoves.map(m => [`${m.r},${m.c}`, m]));
@@ -1184,6 +1138,8 @@
     if (selected) {
       const move = validMoves.find(m => m.r === r && m.c === c);
       if (move) {
+        // Save undo snapshot before human move (in 2P mode every move is saved)
+        saveSnapshot();
         executeMove(selected.r, selected.c, move);
         return;
       }
@@ -1535,7 +1491,7 @@
     return false;
   }
 
-  function updateStatus(huffedMsg = "") {
+  function updateStatus(customMsg = "") {
     const { p1, p2 } = countPieces();
     p1CountEl.textContent = p1;
     p2CountEl.textContent = p2;
@@ -1547,8 +1503,8 @@
       turnTextEl.textContent = `Giliran ${activeName}`;
     }
 
-    if (huffedMsg) {
-      setSub(huffedMsg, true);
+    if (customMsg) {
+      setSub(customMsg, customMsg.includes("ditarik"));
     } else if (mode === "ai" && turn === 2) {
       setSub("Menunggu langkah komputer...");
     } else {
@@ -1557,14 +1513,6 @@
   }
 
   // === Controls ===
-  window.setTheme = (theme) => {
-    document.body.setAttribute("data-theme", theme);
-    try { localStorage.setItem("damhaji_theme", theme); } catch (_) {}
-    document.querySelectorAll(".theme-btn").forEach(btn => {
-      btn.classList.toggle("active", btn.dataset.t === theme);
-    });
-  };
-
   window.toggleMute = () => {
     muted = !muted;
     btnMuteEl.textContent = muted ? "🔇" : "🔊";
@@ -1617,6 +1565,7 @@
     if (aiTimer) clearTimeout(aiTimer);
     if (modalTimer) clearTimeout(modalTimer);
     resultModalEl.classList.remove("open");
+    history = [];
     turn = firstTurnPlayer();
     selected = null;
     lockPiece = null;
@@ -1628,21 +1577,19 @@
     initBoard();
     updateStatus();
     syncVisuals();
+    updateUndoBtn();
 
     if (mode === "ai" && turn === 2) {
       aiTimer = setTimeout(() => aiStep(), 550);
     }
   };
 
-  let savedTheme = "sawah";
   let savedDiff = "medium";
   try {
-    savedTheme = localStorage.getItem("damhaji_theme") || "sawah";
     savedDiff = localStorage.getItem("damhaji_diff") || "medium";
   } catch (_) {}
-  setTheme(savedTheme);
-  setDifficulty(savedDiff);
   buildGrid();
+  setDifficulty(savedDiff);
   resetGame();
 })();
 </script>
