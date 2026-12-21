@@ -341,4 +341,1356 @@
     height: 50%;
     transform: translate(-50%, -50%);
     border-radius: 50%;
-    border:
+    border: 3px solid #ffdf73;
+    background: rgba(209, 64, 42, 0.45);
+    pointer-events: none;
+  }
+
+  /* Smooth GPU Pieces Layer */
+  #pieceLayer {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+  }
+
+  .piece-slot {
+    position: absolute;
+    top: 0;
+    left: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    will-change: transform;
+    transition: transform 0.24s cubic-bezier(0.22, 0.8, 0.28, 1);
+  }
+  .piece-slot.instant { transition: none; }
+  .piece-slot.removing .piece-disc { transform: scale(0.18); opacity: 0; }
+
+  .piece-disc {
+    position: relative;
+    width: 80%;
+    height: 80%;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: transform 0.2s ease, opacity 0.2s ease;
+    will-change: transform, opacity;
+  }
+
+  .piece-disc.merah {
+    background: radial-gradient(circle at 32% 28%, var(--merah-hi), var(--merah) 62%, var(--merah-rim));
+    border: 2px solid #f0b384;
+    box-shadow: 0 3px 6px rgba(0,0,0,0.6), inset 0 2px 3px rgba(255,255,255,0.28);
+  }
+
+  .piece-disc.putih {
+    background: radial-gradient(circle at 32% 28%, var(--putih-hi), var(--putih) 64%, var(--putih-rim));
+    border: 2px solid #7d796f;
+    box-shadow: 0 3px 6px rgba(0,0,0,0.58), inset 0 2px 3px rgba(255,255,255,0.9);
+  }
+
+  .piece-disc::before {
+    content: "";
+    position: absolute;
+    inset: 14%;
+    border-radius: 50%;
+    border: 1.5px solid rgba(255,255,255,0.28);
+  }
+  .piece-disc.putih::before { border-color: rgba(110, 105, 95, 0.35); }
+
+  .piece-disc.haji {
+    box-shadow:
+      0 4px 0 0 rgba(0,0,0,0.42),
+      0 6px 10px rgba(0,0,0,0.72),
+      0 0 0 2px var(--gold);
+  }
+
+  .crown {
+    font-size: clamp(0.65rem, 2.2vw, 1.35rem);
+    color: var(--gold-soft);
+    text-shadow: 0 1px 3px rgba(0,0,0,0.85);
+    line-height: 1;
+    z-index: 2;
+  }
+  .piece-disc.putih .crown {
+    color: #9e6b15;
+    text-shadow: 0 1px 0 rgba(255,255,255,0.7);
+  }
+
+  .piece-disc.selected-lift { transform: scale(1.09); }
+  .piece-disc.promote-pop { animation: popHaji 0.42s cubic-bezier(0.2, 1.4, 0.4, 1); }
+  @keyframes popHaji {
+    0% { transform: scale(1); }
+    45% { transform: scale(1.24); }
+    100% { transform: scale(1); }
+  }
+
+  /* === CONTROLS === */
+  .controls {
+    grid-area: controls;
+    width: min(var(--board-size), 100%);
+    padding: 13px 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  @media (min-width: 900px) {
+    .controls { width: 100%; padding: 15px 16px; }
+  }
+
+  .control-group {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+  }
+  .control-group.hidden { display: none; }
+
+  .control-group label {
+    font-size: 0.79rem;
+    color: var(--muted);
+    letter-spacing: 0.4px;
+  }
+
+  .segmented {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 7px;
+  }
+
+  .diff-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 5px;
+  }
+
+  button {
+    font-family: inherit;
+    font-size: 0.84rem;
+    min-height: 40px;
+    padding: 6px 6px;
+    border-radius: 8px;
+    border: 1px solid rgba(217,164,65,0.45);
+    background: rgba(255,255,255,0.06);
+    color: var(--text);
+    cursor: pointer;
+    transition: transform 0.08s ease, background 0.15s ease;
+    touch-action: manipulation;
+  }
+
+  .diff-btn {
+    font-size: 0.76rem;
+    min-height: 36px;
+    padding: 5px 4px;
+    line-height: 1.15;
+  }
+
+  @media (hover: hover) {
+    button:hover:not(:disabled) { background: rgba(217,164,65,0.18); }
+  }
+  button:active:not(:disabled) { transform: scale(0.96); }
+
+  button.active {
+    background: linear-gradient(135deg, #c9922c, #996917);
+    color: #fff8e7;
+    border-color: var(--gold-soft);
+    font-weight: bold;
+  }
+
+  button.primary {
+    background: linear-gradient(135deg, #a83226, #731d15);
+    border-color: #e69d73;
+    font-weight: bold;
+    font-size: 0.94rem;
+    min-height: 44px;
+    letter-spacing: 0.4px;
+  }
+
+  .rules-note {
+    font-size: 0.76rem;
+    line-height: 1.46;
+    color: var(--muted);
+    border-top: 1px solid rgba(217,164,65,0.22);
+    padding-top: 8px;
+  }
+  .rules-note strong { color: var(--gold-soft); }
+
+  /* === GAME OVER POPUP MODAL === */
+  .modal-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 50;
+    background: rgba(12, 7, 4, 0.72);
+    backdrop-filter: blur(5px);
+    -webkit-backdrop-filter: blur(5px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.25s ease;
+  }
+
+  .modal-backdrop.open {
+    opacity: 1;
+    pointer-events: auto;
+  }
+
+  .modal-card {
+    background: linear-gradient(160deg, #3b2213, #20120a);
+    border: 2.5px solid var(--gold);
+    border-radius: 16px;
+    padding: 26px 22px 22px;
+    width: min(92vw, 360px);
+    text-align: center;
+    box-shadow:
+      0 22px 50px rgba(0,0,0,0.75),
+      inset 0 1px 0 rgba(255,225,155,0.3);
+    transform: scale(0.88);
+    transition: transform 0.28s cubic-bezier(0.2, 1.35, 0.4, 1);
+  }
+
+  .modal-backdrop.open .modal-card {
+    transform: scale(1);
+  }
+
+  .modal-icon {
+    font-size: 3.1rem;
+    line-height: 1;
+    margin-bottom: 10px;
+  }
+
+  .modal-title {
+    margin: 0;
+    font-size: 1.55rem;
+    color: var(--gold-soft);
+    letter-spacing: 0.8px;
+    text-shadow: 0 2px 8px rgba(0,0,0,0.65);
+  }
+  .modal-title.lose {
+    color: #f3a69b;
+  }
+  .modal-title.draw {
+    color: #dce7f5;
+  }
+
+  .modal-desc {
+    margin: 8px 0 18px;
+    font-size: 0.92rem;
+    line-height: 1.45;
+    color: var(--muted);
+  }
+
+  .modal-actions {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+
+  .modal-actions button {
+    min-height: 44px;
+    font-size: 0.92rem;
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>DAM HAJI WARUNG</h1>
+  <div class="subtitle">Permainan Papan Klasik Malaysia · Merah vs Putih</div>
+</header>
+
+<main class="app">
+  <!-- HUD -->
+  <section class="hud" aria-label="Status Permainan">
+    <div class="status-row">
+      <div>
+        <div id="turnText">Giliran Merah</div>
+        <div id="subText">Pilih buah untuk bergerak</div>
+      </div>
+      <div class="hud-actions">
+        <button id="btnUndo" class="icon-btn" onclick="undoMove()" aria-label="Undo langkah" disabled>↩ Undo</button>
+        <button id="btnMute" class="icon-btn mute-btn" onclick="toggleMute()" aria-label="Bunyi">🔊</button>
+      </div>
+    </div>
+
+    <div class="scores">
+      <div class="score-card">
+        <div class="label"><span id="p1Dot" class="dot merah"></span><span id="p1Label">Merah</span></div>
+        <div class="count" id="p1Count">12</div>
+      </div>
+      <div class="score-card">
+        <div class="label"><span id="p2Dot" class="dot putih"></span><span id="p2Label">Putih (AI)</span></div>
+        <div class="count" id="p2Count">12</div>
+      </div>
+    </div>
+
+    <div class="match-actions">
+      <button id="btnDraw" class="match-btn" onclick="declareDraw()">🤝 Seri</button>
+      <button id="btnSurrender" class="match-btn surrender" onclick="surrenderGame()">🏳️ Menyerah</button>
+    </div>
+  </section>
+
+  <!-- Board -->
+  <div class="board-frame">
+    <div class="board-wrap">
+      <div id="boardGrid" aria-label="Papan Dam Haji"></div>
+      <div id="pieceLayer" aria-hidden="true"></div>
+    </div>
+  </div>
+
+  <!-- Controls -->
+  <aside class="controls">
+    <div class="control-group">
+      <label>Saiz Papan</label>
+      <div class="segmented">
+        <button id="btn8" class="active" onclick="setSize(8)">8×8 (12 biji)</button>
+        <button id="btn12" onclick="setSize(12)">12×12 (30 biji)</button>
+      </div>
+    </div>
+
+    <div class="control-group">
+      <label>Mod Permainan</label>
+      <div class="segmented">
+        <button id="btnAI" class="active" onclick="setMode('ai')">vs Komputer</button>
+        <button id="btn2P" onclick="setMode('2p')">2 Pemain</button>
+      </div>
+    </div>
+
+    <div class="control-group" id="colorGroup">
+      <label>Pilih Buah Anda (Merah jalan dulu)</label>
+      <div class="segmented">
+        <button id="btnColorMerah" class="active" onclick="setPlayerColor('merah')">🔴 Merah</button>
+        <button id="btnColorPutih" onclick="setPlayerColor('putih')">⚪ Putih</button>
+      </div>
+    </div>
+
+    <div class="control-group" id="diffGroup">
+      <label>Tahap AI</label>
+      <div class="diff-grid">
+        <button class="diff-btn" data-d="easy" onclick="setDifficulty('easy')">Easy</button>
+        <button class="diff-btn active" data-d="medium" onclick="setDifficulty('medium')">Medium</button>
+        <button class="diff-btn" data-d="hard" onclick="setDifficulty('hard')">Hard</button>
+        <button class="diff-btn" data-d="veryhard" onclick="setDifficulty('veryhard')">Very Hard</button>
+      </div>
+    </div>
+
+    <div class="control-group">
+      <label>Peraturan Makan / Tarik Buah</label>
+      <div class="segmented">
+        <button id="btnRuleKlasik" class="active" onclick="setHuffRule(true)">Biasa (Tarik Buah)</button>
+        <button id="btnRuleSantai" onclick="setHuffRule(false)">Santai (OFF)</button>
+      </div>
+    </div>
+
+    <button class="primary" onclick="resetGame()">Mula Semula / New Game</button>
+
+    <div class="rules-note">
+      <strong>Peraturan:</strong><br/>
+      • Buah biasa bergerak &amp; makan menyerong ke <strong>hadapan</strong>.<br/>
+      • Sampai baris hujung akan <strong>Naik Haji</strong> (♛): luncur &amp; makan jarak jauh ke <strong>semua arah menyerong</strong>.<br/>
+      • <strong>Mod Biasa:</strong> Jika tak makan bila ada peluang, buah itu akan <strong>ditarik (tiup)</strong>.
+    </div>
+  </aside>
+</main>
+
+<!-- Result Popup Modal -->
+<div id="resultModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+  <div class="modal-card">
+    <div id="modalIcon" class="modal-icon">🏆</div>
+    <h2 id="modalTitle" class="modal-title">BERJAYA!</h2>
+    <p id="modalDesc" class="modal-desc">Tahniah, anda menang perlawanan ini!</p>
+    <div class="modal-actions">
+      <button onclick="closeModal()">Lihat Papan</button>
+      <button class="primary" onclick="resetGame()">Main Lagi</button>
+    </div>
+  </div>
+</div>
+
+<script>
+(() => {
+  // === Sound (Web Audio API) ===
+  let audioCtx = null;
+  let muted = false;
+
+  function playTone(type) {
+    if (muted) return;
+    try {
+      if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      if (audioCtx.state === "suspended") audioCtx.resume();
+      const now = audioCtx.currentTime;
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+
+      if (type === "move") {
+        osc.type = "triangle";
+        osc.frequency.setValueAtTime(210, now);
+        osc.frequency.exponentialRampToValueAtTime(85, now + 0.06);
+        gain.gain.setValueAtTime(0.22, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.07);
+        osc.start(now); osc.stop(now + 0.08);
+      } else if (type === "capture") {
+        osc.type = "square";
+        osc.frequency.setValueAtTime(320, now);
+        osc.frequency.exponentialRampToValueAtTime(110, now + 0.09);
+        gain.gain.setValueAtTime(0.18, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.11);
+        osc.start(now); osc.stop(now + 0.12);
+      } else if (type === "huff") {
+        osc.type = "sawtooth";
+        osc.frequency.setValueAtTime(260, now);
+        osc.frequency.exponentialRampToValueAtTime(95, now + 0.24);
+        gain.gain.setValueAtTime(0.18, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.26);
+        osc.start(now); osc.stop(now + 0.28);
+      } else if (type === "haji") {
+        osc.type = "sine";
+        osc.frequency.setValueAtTime(440, now);
+        osc.frequency.setValueAtTime(554.37, now + 0.08);
+        osc.frequency.setValueAtTime(659.25, now + 0.16);
+        gain.gain.setValueAtTime(0.2, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.36);
+        osc.start(now); osc.stop(now + 0.38);
+      } else if (type === "win") {
+        osc.type = "triangle";
+        osc.frequency.setValueAtTime(523.25, now);
+        osc.frequency.setValueAtTime(659.25, now + 0.11);
+        osc.frequency.setValueAtTime(783.99, now + 0.22);
+        osc.frequency.setValueAtTime(1046.5, now + 0.34);
+        gain.gain.setValueAtTime(0.22, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.65);
+        osc.start(now); osc.stop(now + 0.68);
+      } else if (type === "lose") {
+        osc.type = "triangle";
+        osc.frequency.setValueAtTime(349.23, now);
+        osc.frequency.setValueAtTime(311.13, now + 0.16);
+        osc.frequency.setValueAtTime(261.63, now + 0.32);
+        gain.gain.setValueAtTime(0.2, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.6);
+        osc.start(now); osc.stop(now + 0.62);
+      } else if (type === "draw") {
+        osc.type = "sine";
+        osc.frequency.setValueAtTime(392, now);
+        osc.frequency.setValueAtTime(392, now + 0.18);
+        gain.gain.setValueAtTime(0.18, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.45);
+        osc.start(now); osc.stop(now + 0.48);
+      }
+    } catch (_) {}
+  }
+
+  // === State ===
+  let N = 8;
+  let mode = "ai";             // "ai" | "2p"
+  let humanColor = "merah";    // "merah" | "putih"
+  let difficulty = "medium";   // "easy" | "medium" | "hard" | "veryhard"
+  let huffRule = true;         // true = Biasa (Tarik Buah), false = Santai (OFF)
+
+  let board = [];
+  let cells = [];
+  let pieceEls = new Map();
+  let nextPieceId = 1;
+  let history = [];            // undo snapshots
+
+  let turn = 1;
+  let selected = null;
+  let lockPiece = null;
+  let capturedInChain = [];
+  let validMoves = [];
+  let lastMove = null;
+  let gameOver = false;
+  let aiTimer = null;
+  let modalTimer = null;
+
+  const gridEl = document.getElementById("boardGrid");
+  const pieceLayerEl = document.getElementById("pieceLayer");
+  const turnTextEl = document.getElementById("turnText");
+  const subTextEl = document.getElementById("subText");
+  const p1DotEl = document.getElementById("p1Dot");
+  const p2DotEl = document.getElementById("p2Dot");
+  const p1LabelEl = document.getElementById("p1Label");
+  const p2LabelEl = document.getElementById("p2Label");
+  const p1CountEl = document.getElementById("p1Count");
+  const p2CountEl = document.getElementById("p2Count");
+  const btnUndoEl = document.getElementById("btnUndo");
+  const btnMuteEl = document.getElementById("btnMute");
+  const btnDrawEl = document.getElementById("btnDraw");
+  const btnSurrenderEl = document.getElementById("btnSurrender");
+  const diffGroupEl = document.getElementById("diffGroup");
+  const colorGroupEl = document.getElementById("colorGroup");
+
+  const resultModalEl = document.getElementById("resultModal");
+  const modalIconEl = document.getElementById("modalIcon");
+  const modalTitleEl = document.getElementById("modalTitle");
+  const modalDescEl = document.getElementById("modalDesc");
+
+  const diffLabels = {
+    easy: "Easy",
+    medium: "Medium",
+    hard: "Hard",
+    veryhard: "Very Hard"
+  };
+
+  function colorKey(p) {
+    if (mode === "2p") return p === 1 ? "merah" : "putih";
+    if (humanColor === "merah") return p === 1 ? "merah" : "putih";
+    return p === 1 ? "putih" : "merah";
+  }
+
+  function colorName(p) {
+    return colorKey(p) === "merah" ? "Merah" : "Putih";
+  }
+
+  function firstTurnPlayer() {
+    if (mode === "2p") return 1;
+    return humanColor === "merah" ? 1 : 2;
+  }
+
+  function updateScoreLabels() {
+    const c1 = colorKey(1);
+    const c2 = colorKey(2);
+    p1DotEl.className = `dot ${c1}`;
+    p2DotEl.className = `dot ${c2}`;
+    if (mode === "2p") {
+      p1LabelEl.textContent = "Merah (P1)";
+      p2LabelEl.textContent = "Putih (P2)";
+    } else {
+      p1LabelEl.textContent = `${colorName(1)} (Anda)`;
+      p2LabelEl.textContent = `${colorName(2)} (${diffLabels[difficulty]})`;
+    }
+  }
+
+  function updateMatchButtons() {
+    btnDrawEl.disabled = gameOver;
+    btnSurrenderEl.disabled = gameOver;
+  }
+
+  function inBounds(r, c) { return r >= 0 && r < N && c >= 0 && c < N; }
+  function isDark(r, c) { return (r + c) % 2 === 1; }
+
+  function buildGrid() {
+    gridEl.style.gridTemplateColumns = `repeat(${N}, 1fr)`;
+    gridEl.style.gridTemplateRows = `repeat(${N}, 1fr)`;
+    gridEl.innerHTML = "";
+    cells = [];
+    for (let r = 0; r < N; r++) {
+      const row = [];
+      for (let c = 0; c < N; c++) {
+        const cell = document.createElement("div");
+        cell.className = "cell " + (isDark(r, c) ? "dark" : "light");
+        cell.addEventListener("click", () => handleCellClick(r, c));
+        gridEl.appendChild(cell);
+        row.push(cell);
+      }
+      cells.push(row);
+    }
+  }
+
+  function createPieceEl(piece, r, c) {
+    const slot = document.createElement("div");
+    slot.className = "piece-slot instant";
+    slot.style.width = `${100 / N}%`;
+    slot.style.height = `${100 / N}%`;
+    slot.style.transform = `translate(${c * 100}%, ${r * 100}%)`;
+
+    const disc = document.createElement("div");
+    disc.className = `piece-disc ${colorKey(piece.p)}${piece.haji ? " haji" : ""}`;
+    if (piece.haji) {
+      const crown = document.createElement("span");
+      crown.className = "crown";
+      crown.textContent = "♛";
+      disc.appendChild(crown);
+    }
+    slot.appendChild(disc);
+    pieceLayerEl.appendChild(slot);
+
+    requestAnimationFrame(() => slot.classList.remove("instant"));
+    pieceEls.set(piece.id, { slot, disc });
+  }
+
+  function rebuildPieceEls() {
+    pieceLayerEl.innerHTML = "";
+    pieceEls.clear();
+    for (let r = 0; r < N; r++) {
+      for (let c = 0; c < N; c++) {
+        const piece = board[r][c];
+        if (piece) createPieceEl(piece, r, c);
+      }
+    }
+  }
+
+  function movePieceEl(piece, r, c) {
+    const entry = pieceEls.get(piece.id);
+    if (entry) entry.slot.style.transform = `translate(${c * 100}%, ${r * 100}%)`;
+  }
+
+  function removePieceEl(piece) {
+    const entry = pieceEls.get(piece.id);
+    if (!entry) return;
+    entry.slot.classList.add("removing");
+    pieceEls.delete(piece.id);
+    setTimeout(() => entry.slot.remove(), 220);
+  }
+
+  function promotePieceEl(piece) {
+    const entry = pieceEls.get(piece.id);
+    if (!entry) return;
+    entry.disc.classList.add("haji", "promote-pop");
+    const crown = document.createElement("span");
+    crown.className = "crown";
+    crown.textContent = "♛";
+    entry.disc.appendChild(crown);
+    setTimeout(() => entry.disc.classList.remove("promote-pop"), 450);
+  }
+
+  function initBoard() {
+    nextPieceId = 1;
+    board = Array.from({ length: N }, () => Array(N).fill(null));
+    const rowsPerSide = N === 12 ? 5 : 3;
+
+    for (let r = 0; r < N; r++) {
+      for (let c = 0; c < N; c++) {
+        if (!isDark(r, c)) continue;
+        let p = 0;
+        if (r < rowsPerSide) p = 2;
+        else if (r >= N - rowsPerSide) p = 1;
+        if (p) {
+          board[r][c] = { id: nextPieceId++, p, haji: false };
+        }
+      }
+    }
+    rebuildPieceEls();
+  }
+
+  // === Undo History Helpers ===
+  function cloneLiveBoard(b) {
+    return b.map(row => row.map(cell => cell ? { id: cell.id, p: cell.p, haji: cell.haji } : null));
+  }
+
+  function saveSnapshot() {
+    history.push({
+      board: cloneLiveBoard(board),
+      turn,
+      lockPiece: lockPiece ? { ...lockPiece } : null,
+      capturedInChain: capturedInChain.map(p => ({ ...p })),
+      lastMove: lastMove ? { from: { ...lastMove.from }, to: { ...lastMove.to } } : null
+    });
+    if (history.length > 60) history.shift();
+    updateUndoBtn();
+  }
+
+  function updateUndoBtn() {
+    btnUndoEl.disabled = history.length === 0;
+  }
+
+  window.undoMove = () => {
+    if (history.length === 0) return;
+    if (aiTimer) clearTimeout(aiTimer);
+    if (modalTimer) clearTimeout(modalTimer);
+    resultModalEl.classList.remove("open");
+
+    const snap = history.pop();
+    board = cloneLiveBoard(snap.board);
+    turn = snap.turn;
+    lockPiece = snap.lockPiece ? { ...snap.lockPiece } : null;
+    capturedInChain = snap.capturedInChain.map(p => ({ ...p }));
+    lastMove = snap.lastMove ? { from: { ...snap.lastMove.from }, to: { ...snap.lastMove.to } } : null;
+    gameOver = false;
+
+    if (lockPiece) {
+      selected = { ...lockPiece };
+      validMoves = getPieceCaptures(board, lockPiece.r, lockPiece.c, bannedKeySet());
+    } else {
+      selected = null;
+      validMoves = [];
+    }
+
+    rebuildPieceEls();
+    updateStatus("Langkah diundurkan (Undo).");
+    syncVisuals();
+    updateUndoBtn();
+    updateMatchButtons();
+  };
+
+  function syncVisuals() {
+    const moveMap = new Map(validMoves.map(m => [`${m.r},${m.c}`, m]));
+    const canInteract = !gameOver && (mode === "2p" || turn === 1);
+
+    for (let r = 0; r < N; r++) {
+      for (let c = 0; c < N; c++) {
+        const cell = cells[r][c];
+        const key = `${r},${c}`;
+        const isLast = lastMove &&
+          ((lastMove.from.r === r && lastMove.from.c === c) || (lastMove.to.r === r && lastMove.to.c === c));
+        const isSel = selected && selected.r === r && selected.c === c;
+        const hint = moveMap.get(key);
+        const piece = board[r][c];
+
+        cell.classList.toggle("last-move", !!isLast);
+        cell.classList.toggle("selected", !!isSel);
+        cell.classList.toggle("hint-move", !!hint && !hint.cap);
+        cell.classList.toggle("hint-capture", !!hint && !!hint.cap);
+        cell.classList.toggle("clickable", !!hint || (canInteract && !!piece && piece.p === turn));
+
+        if (piece) {
+          const entry = pieceEls.get(piece.id);
+          if (entry) entry.disc.classList.toggle("selected-lift", !!isSel);
+        }
+      }
+    }
+  }
+
+  // === Game Rules ===
+  function getPieceCaptures(b, r, c, bannedSet = new Set()) {
+    const piece = b[r][c];
+    if (!piece) return [];
+    const caps = [];
+    const dirs = piece.haji
+      ? [[-1,-1],[-1,1],[1,-1],[1,1]]
+      : (piece.p === 1 ? [[-1,-1],[-1,1]] : [[1,-1],[1,1]]);
+
+    if (!piece.haji) {
+      for (const [dr, dc] of dirs) {
+        const mr = r + dr, mc = c + dc;
+        const lr = r + 2 * dr, lc = c + 2 * dc;
+        if (inBounds(lr, lc) && b[mr][mc] && b[mr][mc].p !== piece.p && !b[lr][lc]) {
+          if (!bannedSet.has(`${mr},${mc}`)) caps.push({ r: lr, c: lc, cap: { r: mr, c: mc } });
+        }
+      }
+    } else {
+      for (const [dr, dc] of dirs) {
+        let cr = r + dr, cc = c + dc;
+        let enemy = null;
+        while (inBounds(cr, cc)) {
+          const cell = b[cr][cc];
+          if (cell === null) {
+            if (enemy) caps.push({ r: cr, c: cc, cap: { r: enemy.r, c: enemy.c } });
+          } else if (cell.p === piece.p) {
+            break;
+          } else {
+            if (enemy) break;
+            if (bannedSet.has(`${cr},${cc}`)) break;
+            enemy = { r: cr, c: cc };
+          }
+          cr += dr; cc += dc;
+        }
+      }
+    }
+    return caps;
+  }
+
+  function getPieceSimpleMoves(b, r, c) {
+    const piece = b[r][c];
+    if (!piece) return [];
+    const moves = [];
+    const dirs = piece.haji
+      ? [[-1,-1],[-1,1],[1,-1],[1,1]]
+      : (piece.p === 1 ? [[-1,-1],[-1,1]] : [[1,-1],[1,1]]);
+
+    if (!piece.haji) {
+      for (const [dr, dc] of dirs) {
+        const nr = r + dr, nc = c + dc;
+        if (inBounds(nr, nc) && !b[nr][nc]) moves.push({ r: nr, c: nc, cap: null });
+      }
+    } else {
+      for (const [dr, dc] of dirs) {
+        let nr = r + dr, nc = c + dc;
+        while (inBounds(nr, nc) && !b[nr][nc]) {
+          moves.push({ r: nr, c: nc, cap: null });
+          nr += dr; nc += dc;
+        }
+      }
+    }
+    return moves;
+  }
+
+  function getAllCapturePieces(b, player) {
+    const list = [];
+    for (let r = 0; r < N; r++) {
+      for (let c = 0; c < N; c++) {
+        if (b[r][c] && b[r][c].p === player && getPieceCaptures(b, r, c).length > 0) {
+          list.push({ r, c });
+        }
+      }
+    }
+    return list;
+  }
+
+  function getAllLegalMoves(b, player, enforceCaps = false) {
+    const capPieces = getAllCapturePieces(b, player);
+    const all = [];
+    if (enforceCaps && capPieces.length > 0) {
+      for (const { r, c } of capPieces) {
+        for (const m of getPieceCaptures(b, r, c)) all.push({ from: { r, c }, to: m });
+      }
+      return all;
+    }
+    for (let r = 0; r < N; r++) {
+      for (let c = 0; c < N; c++) {
+        if (b[r][c] && b[r][c].p === player) {
+          for (const m of getPieceCaptures(b, r, c)) all.push({ from: { r, c }, to: m });
+          for (const m of getPieceSimpleMoves(b, r, c)) all.push({ from: { r, c }, to: m });
+        }
+      }
+    }
+    return all;
+  }
+
+  function cloneBoard(b) {
+    return b.map(row => row.map(cell => cell ? { p: cell.p, haji: cell.haji } : null));
+  }
+
+  function bannedKeySet() {
+    return new Set(capturedInChain.map(p => `${p.r},${p.c}`));
+  }
+
+  function setSub(text, isAlert = false) {
+    subTextEl.textContent = text;
+    subTextEl.classList.toggle("alert", isAlert);
+  }
+
+  function openResultModal({ icon, title, desc, tone = "win" }) {
+    modalIconEl.textContent = icon;
+    modalTitleEl.textContent = title;
+    modalTitleEl.classList.toggle("lose", tone === "lose");
+    modalTitleEl.classList.toggle("draw", tone === "draw");
+    modalDescEl.textContent = desc;
+    modalTimer = setTimeout(() => {
+      resultModalEl.classList.add("open");
+      playTone(tone);
+    }, 300);
+  }
+
+  window.closeModal = () => {
+    if (modalTimer) clearTimeout(modalTimer);
+    resultModalEl.classList.remove("open");
+  };
+
+  // === Surrender & Draw ===
+  window.surrenderGame = () => {
+    if (gameOver) return;
+    if (aiTimer) clearTimeout(aiTimer);
+    if (modalTimer) clearTimeout(modalTimer);
+    gameOver = true;
+    selected = null;
+    validMoves = [];
+    syncVisuals();
+    updateMatchButtons();
+
+    const { p1, p2 } = countPieces();
+    if (mode === "ai") {
+      turnTextEl.textContent = "Anda Menyerah";
+      setSub(`Komputer (${colorName(2)}) menang.`);
+      openResultModal({
+        icon: "🏳️",
+        title: "KALAH — Anda Menyerah",
+        desc: `Perlawanan ditamatkan. AI (${colorName(2)} · ${diffLabels[difficulty]}) menang. Baki buah: ${p1} - ${p2}.`,
+        tone: "lose"
+      });
+    } else {
+      const loser = turn;
+      const winner = turn === 1 ? 2 : 1;
+      turnTextEl.textContent = `${colorName(winner)} Menang!`;
+      setSub(`${colorName(loser)} telah menyerah.`);
+      openResultModal({
+        icon: "🏆",
+        title: `${colorName(winner)} Menang!`,
+        desc: `${colorName(loser)} telah menyerah. Tahniah kepada ${colorName(winner)}!`,
+        tone: "win"
+      });
+    }
+  };
+
+  window.declareDraw = () => {
+    if (gameOver) return;
+    if (aiTimer) clearTimeout(aiTimer);
+    if (modalTimer) clearTimeout(modalTimer);
+    gameOver = true;
+    selected = null;
+    validMoves = [];
+    syncVisuals();
+    updateMatchButtons();
+
+    const { p1, p2 } = countPieces();
+    turnTextEl.textContent = "Permainan Seri!";
+    setSub("Kedua-dua pihak bersetuju seri.");
+    openResultModal({
+      icon: "🤝",
+      title: "SERI!",
+      desc: `Perlawanan berakhir dengan seri. Baki buah — ${colorName(1)}: ${p1}, ${colorName(2)}: ${p2}.`,
+      tone: "draw"
+    });
+  };
+
+  // === Player Click ===
+  function handleCellClick(r, c) {
+    if (gameOver) return;
+    if (mode === "ai" && turn === 2) return;
+    if (!isDark(r, c)) return;
+
+    if (selected) {
+      const move = validMoves.find(m => m.r === r && m.c === c);
+      if (move) {
+        saveSnapshot();
+        executeMove(selected.r, selected.c, move);
+        return;
+      }
+    }
+
+    if (lockPiece) return;
+
+    const piece = board[r][c];
+    if (!piece || piece.p !== turn) {
+      selected = null;
+      validMoves = [];
+      syncVisuals();
+      return;
+    }
+
+    selected = { r, c };
+    validMoves = [...getPieceCaptures(board, r, c), ...getPieceSimpleMoves(board, r, c)];
+    syncVisuals();
+  }
+
+  function executeMove(fr, fc, move) {
+    const movingPlayer = turn;
+    const missedCapPieces = (!lockPiece && huffRule && !move.cap)
+      ? getAllCapturePieces(board, movingPlayer)
+      : [];
+
+    const piece = board[fr][fc];
+    board[move.r][move.c] = piece;
+    board[fr][fc] = null;
+    lastMove = { from: { r: fr, c: fc }, to: { r: move.r, c: move.c } };
+    movePieceEl(piece, move.r, move.c);
+
+    let didCapture = false;
+    if (move.cap) {
+      didCapture = true;
+      const enemy = board[move.cap.r][move.cap.c];
+      board[move.cap.r][move.cap.c] = null;
+      removePieceEl(enemy);
+      capturedInChain.push({ r: move.cap.r, c: move.cap.c });
+      playTone("capture");
+    } else {
+      playTone("move");
+    }
+
+    let promoted = false;
+    if (!piece.haji) {
+      if ((piece.p === 1 && move.r === 0) || (piece.p === 2 && move.r === N - 1)) {
+        piece.haji = true;
+        promoted = true;
+        promotePieceEl(piece);
+        playTone("haji");
+      }
+    }
+
+    let huffedMsg = "";
+    if (missedCapPieces.length > 0) {
+      const movedWasCap = missedCapPieces.some(p => p.r === fr && p.c === fc);
+      const targetPos = movedWasCap ? { r: move.r, c: move.c } : missedCapPieces[0];
+      const targetPiece = board[targetPos.r][targetPos.c];
+      if (targetPiece) {
+        board[targetPos.r][targetPos.c] = null;
+        removePieceEl(targetPiece);
+        playTone("huff");
+        huffedMsg = `Terlepas makan! Buah ${colorName(movingPlayer)} ditarik.`;
+      }
+    }
+
+    if (didCapture && !promoted) {
+      const nextCaps = getPieceCaptures(board, move.r, move.c, bannedKeySet());
+      if (nextCaps.length > 0) {
+        lockPiece = { r: move.r, c: move.c };
+        selected = { r: move.r, c: move.c };
+        validMoves = nextCaps;
+        setSub("Makan berantai! Teruskan lompatan.");
+        syncVisuals();
+        if (mode === "ai" && turn === 2) {
+          aiTimer = setTimeout(() => aiStep(), 360);
+        }
+        return;
+      }
+    }
+
+    lockPiece = null;
+    selected = null;
+    validMoves = [];
+    capturedInChain = [];
+    turn = turn === 1 ? 2 : 1;
+
+    if (checkGameOver()) {
+      syncVisuals();
+      updateMatchButtons();
+      return;
+    }
+
+    updateStatus(huffedMsg);
+    syncVisuals();
+
+    if (mode === "ai" && turn === 2 && !gameOver) {
+      const delay = difficulty === "veryhard" ? 280 : 420;
+      aiTimer = setTimeout(() => aiStep(), delay);
+    }
+  }
+
+  // === AI (Easy / Medium / Hard / Very Hard) ===
+  function evaluateBoard(b, advMode) {
+    let score = 0;
+    const mid = (N - 1) / 2;
+    let p1Pieces = 0, p2Pieces = 0;
+
+    for (let r = 0; r < N; r++) {
+      for (let c = 0; c < N; c++) {
+        const piece = b[r][c];
+        if (!piece) continue;
+        const val = piece.haji ? (advMode ? 520 : 450) : 100;
+        let pos = 0;
+
+        if (!piece.haji) {
+          const advance = piece.p === 2 ? r : (N - 1 - r);
+          pos += advance * (advMode ? 7 : 4);
+          if (advMode && ((piece.p === 2 && r === 0) || (piece.p === 1 && r === N - 1))) {
+            pos += 16;
+          }
+        }
+        if (advMode) {
+          const distMid = Math.abs(c - mid);
+          pos += (mid - distMid) * 3.5;
+          if (c === 0 || c === N - 1) pos += 6;
+        }
+
+        if (piece.p === 2) {
+          p2Pieces++;
+          score += val + pos;
+        } else {
+          p1Pieces++;
+          score -= val + pos;
+        }
+      }
+    }
+
+    if (p1Pieces === 0) return 99999;
+    if (p2Pieces === 0) return -99999;
+    return score;
+  }
+
+  function applySimMove(b, fr, fc, move, bannedSet) {
+    const piece = b[fr][fc];
+    b[move.r][move.c] = piece;
+    b[fr][fc] = null;
+
+    let didCap = false;
+    const nextBanned = new Set(bannedSet);
+    if (move.cap) {
+      didCap = true;
+      b[move.cap.r][move.cap.c] = null;
+      nextBanned.add(`${move.cap.r},${move.cap.c}`);
+    }
+
+    let promoted = false;
+    if (!piece.haji && ((piece.p === 1 && move.r === 0) || (piece.p === 2 && move.r === N - 1))) {
+      piece.haji = true;
+      promoted = true;
+    }
+
+    const canChain = didCap && !promoted && getPieceCaptures(b, move.r, move.c, nextBanned).length > 0;
+    return { canChain, nextPos: { r: move.r, c: move.c }, nextBanned };
+  }
+
+  let searchDeadline = 0;
+
+  function minimax(b, depth, alpha, beta, player, chainPos, bannedSet, advMode) {
+    if (performance.now() > searchDeadline) {
+      return evaluateBoard(b, advMode);
+    }
+
+    const moves = chainPos
+      ? getPieceCaptures(b, chainPos.r, chainPos.c, bannedSet).map(m => ({ from: chainPos, to: m }))
+      : getAllLegalMoves(b, player, huffRule);
+
+    if (moves.length === 0) return player === 2 ? -99990 - depth : 99990 + depth;
+    if (depth <= 0 && !chainPos) return evaluateBoard(b, advMode);
+
+    if (moves.length > 1) {
+      moves.sort((a, z) => (z.to.cap ? 1 : 0) - (a.to.cap ? 1 : 0));
+    }
+
+    const maximizing = player === 2;
+    let best = maximizing ? -Infinity : Infinity;
+
+    for (const m of moves) {
+      const nextBoard = cloneBoard(b);
+      const res = applySimMove(nextBoard, m.from.r, m.from.c, m.to, bannedSet);
+      const val = minimax(
+        nextBoard,
+        res.canChain ? depth : depth - 1,
+        alpha,
+        beta,
+        res.canChain ? player : (player === 1 ? 2 : 1),
+        res.canChain ? res.nextPos : null,
+        res.canChain ? res.nextBanned : new Set(),
+        advMode
+      );
+
+      if (maximizing) {
+        if (val > best) best = val;
+        if (val > alpha) alpha = val;
+      } else {
+        if (val < best) best = val;
+        if (val < beta) beta = val;
+      }
+      if (beta <= alpha) break;
+    }
+    return best;
+  }
+
+  function aiStep() {
+    if (gameOver || turn !== 2) return;
+
+    const moves = lockPiece
+      ? getPieceCaptures(board, lockPiece.r, lockPiece.c, bannedKeySet()).map(m => ({ from: lockPiece, to: m }))
+      : getAllLegalMoves(board, 2, huffRule);
+
+    if (moves.length === 0) {
+      checkGameOver();
+      syncVisuals();
+      updateMatchButtons();
+      return;
+    }
+
+    let chosen;
+
+    if (difficulty === "easy") {
+      chosen = moves[Math.floor(Math.random() * moves.length)];
+    } else if (difficulty === "medium") {
+      let bestScore = -9999;
+      let bestMoves = [];
+      for (const m of moves) {
+        let score = Math.random() * 1.5;
+        const piece = board[m.from.r][m.from.c];
+        if (m.to.cap) score += 20;
+        if (!piece.haji && m.to.r === N - 1) score += 15;
+        if (!piece.haji) score += (m.to.r - m.from.r) * 1.2;
+        if (m.to.c === 0 || m.to.c === N - 1) score += 1.5;
+        if (score > bestScore + 0.01) {
+          bestScore = score;
+          bestMoves = [m];
+        } else if (Math.abs(score - bestScore) <= 0.01) {
+          bestMoves.push(m);
+        }
+      }
+      chosen = bestMoves[Math.floor(Math.random() * bestMoves.length)];
+    } else {
+      const advMode = difficulty === "veryhard";
+      const depth = advMode ? (N === 12 ? 3 : 4) : (N === 12 ? 2 : 3);
+      searchDeadline = performance.now() + (advMode ? 550 : 280);
+
+      let bestVal = -Infinity;
+      let bestMoves = [];
+      const curBanned = lockPiece ? bannedKeySet() : new Set();
+
+      moves.sort((a, z) => (z.to.cap ? 1 : 0) - (a.to.cap ? 1 : 0));
+
+      for (const m of moves) {
+        const nextBoard = cloneBoard(board);
+        const res = applySimMove(nextBoard, m.from.r, m.from.c, m.to, curBanned);
+        const val = minimax(
+          nextBoard,
+          res.canChain ? depth : depth - 1,
+          -Infinity,
+          Infinity,
+          res.canChain ? 2 : 1,
+          res.canChain ? res.nextPos : null,
+          res.canChain ? res.nextBanned : new Set(),
+          advMode
+        );
+        if (val > bestVal + 0.5) {
+          bestVal = val;
+          bestMoves = [m];
+        } else if (Math.abs(val - bestVal) <= 0.5) {
+          bestMoves.push(m);
+        }
+      }
+      chosen = bestMoves[Math.floor(Math.random() * bestMoves.length)];
+    }
+
+    executeMove(chosen.from.r, chosen.from.c, chosen.to);
+  }
+
+  function countPieces() {
+    let p1 = 0, p2 = 0;
+    for (let r = 0; r < N; r++) {
+      for (let c = 0; c < N; c++) {
+        if (board[r][c]?.p === 1) p1++;
+        if (board[r][c]?.p === 2) p2++;
+      }
+    }
+    return { p1, p2 };
+  }
+
+  function checkGameOver() {
+    const { p1, p2 } = countPieces();
+    p1CountEl.textContent = p1;
+    p2CountEl.textContent = p2;
+
+    if (p1 === 0 || getAllLegalMoves(board, 1, false).length === 0) {
+      gameOver = true;
+      if (mode === "ai") {
+        turnTextEl.textContent = "Kalah — Cuba Lagi!";
+        setSub(`Komputer (${colorName(2)}) menang.`);
+        openResultModal({
+          icon: "😔",
+          title: "KALAH — Cuba Lagi!",
+          desc: `AI (${colorName(2)} · ${diffLabels[difficulty]}) menang kali ini. Baki buah: ${p2}.`,
+          tone: "lose"
+        });
+      } else {
+        turnTextEl.textContent = `${colorName(2)} Menang! 🎉`;
+        setSub("Permainan tamat — tekan Main Lagi.");
+        openResultModal({
+          icon: "🏆",
+          title: `${colorName(2)} Menang!`,
+          desc: `Tahniah kepada pemain ${colorName(2)}! Baki buah: ${p2}.`,
+          tone: "win"
+        });
+      }
+      return true;
+    }
+
+    if (p2 === 0 || getAllLegalMoves(board, 2, false).length === 0) {
+      gameOver = true;
+      if (mode === "ai") {
+        turnTextEl.textContent = "Berjaya! Anda Menang 🎉";
+        setSub("Syabas! Anda tewaskan komputer.");
+        openResultModal({
+          icon: "🏆",
+          title: "BERJAYA! 🎉",
+          desc: `Tahniah! ${colorName(1)} berjaya tewaskan AI (${diffLabels[difficulty]}). Baki buah: ${p1}.`,
+          tone: "win"
+        });
+      } else {
+        turnTextEl.textContent = `${colorName(1)} Menang! 🎉`;
+        setSub("Permainan tamat — tekan Main Lagi.");
+        openResultModal({
+          icon: "🏆",
+          title: `${colorName(1)} Menang!`,
+          desc: `Tahniah kepada pemain ${colorName(1)}! Baki buah: ${p1}.`,
+          tone: "win"
+        });
+      }
+      return true;
+    }
+    return false;
+  }
+
+  function updateStatus(customMsg = "") {
+    const { p1, p2 } = countPieces();
+    p1CountEl.textContent = p1;
+    p2CountEl.textContent = p2;
+
+    const activeName = colorName(turn);
+    if (mode === "ai" && turn === 2) {
+      turnTextEl.textContent = `${activeName} (${diffLabels[difficulty]}) berfikir…`;
+    } else {
+      turnTextEl.textContent = `Giliran ${activeName}`;
+    }
+
+    if (customMsg) {
+      setSub(customMsg, customMsg.includes("ditarik"));
+    } else if (mode === "ai" && turn === 2) {
+      setSub("Menunggu langkah komputer...");
+    } else {
+      setSub("Pilih buah untuk bergerak.");
+    }
+  }
+
+  // === Controls ===
+  window.toggleMute = () => {
+    muted = !muted;
+    btnMuteEl.textContent = muted ? "🔇" : "🔊";
+  };
+
+  window.setSize = (size) => {
+    N = size;
+    document.getElementById("btn8").classList.toggle("active", size === 8);
+    document.getElementById("btn12").classList.toggle("active", size === 12);
+    buildGrid();
+    resetGame();
+  };
+
+  window.setMode = (m) => {
+    mode = m;
+    document.getElementById("btnAI").classList.toggle("active", m === "ai");
+    document.getElementById("btn2P").classList.toggle("active", m === "2p");
+    diffGroupEl.classList.toggle("hidden", m !== "ai");
+    colorGroupEl.classList.toggle("hidden", m !== "ai");
+    updateScoreLabels();
+    resetGame();
+  };
+
+  window.setPlayerColor = (c) => {
+    humanColor = c;
+    document.getElementById("btnColorMerah").classList.toggle("active", c === "merah");
+    document.getElementById("btnColorPutih").classList.toggle("active", c === "putih");
+    updateScoreLabels();
+    resetGame();
+  };
+
+  window.setDifficulty = (d) => {
+    difficulty = d;
+    try { localStorage.setItem("damhaji_diff", d); } catch (_) {}
+    document.querySelectorAll(".diff-btn").forEach(btn => {
+      btn.classList.toggle("active", btn.dataset.d === d);
+    });
+    updateScoreLabels();
+    updateStatus();
+  };
+
+  window.setHuffRule = (enabled) => {
+    huffRule = enabled;
+    document.getElementById("btnRuleKlasik").classList.toggle("active", enabled);
+    document.getElementById("btnRuleSantai").classList.toggle("active", !enabled);
+    updateStatus();
+  };
+
+  window.resetGame = () => {
+    if (aiTimer) clearTimeout(aiTimer);
+    if (modalTimer) clearTimeout(modalTimer);
+    resultModalEl.classList.remove("open");
+    history = [];
+    turn = firstTurnPlayer();
+    selected = null;
+    lockPiece = null;
+    capturedInChain = [];
+    validMoves = [];
+    lastMove = null;
+    gameOver = false;
+    updateScoreLabels();
+    initBoard();
+    updateStatus();
+    syncVisuals();
+    updateUndoBtn();
+    updateMatchButtons();
+
+    if (mode === "ai" && turn === 2) {
+      aiTimer = setTimeout(() => aiStep(), 550);
+    }
+  };
+
+  let savedDiff = "medium";
+  try {
+    savedDiff = localStorage.getItem("damhaji_diff") || "medium";
+  } catch (_) {}
+  buildGrid();
+  setDifficulty(savedDiff);
+  resetGame();
+})();
+</script>
+</body>
+</html>
